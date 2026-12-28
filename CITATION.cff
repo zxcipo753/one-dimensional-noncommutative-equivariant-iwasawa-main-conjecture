@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the article by Peiwei Wu and Qian Peng when using this work."
+type: software
+title: "The One-Dimensional Noncommutative Equivariant Iwasawa Main Conjecture – Sharp Determinant Tests and the Obstruction at Order 27"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/zxcipo753/one-dimensional-noncommutative-equivariant-iwasawa-main-conjecture"
+license: "CC-BY-4.0"
+contact:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+preferred-citation:
+  type: article
+  title: "The One-Dimensional Noncommutative Equivariant Iwasawa Main Conjecture – Sharp Determinant Tests and the Obstruction at Order 27"
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  version: "1.0.0"
+  date-released: "2026-12-28"
+  repository-code: "https://github.com/zxcipo753/one-dimensional-noncommutative-equivariant-iwasawa-main-conjecture"
+  year: 2026

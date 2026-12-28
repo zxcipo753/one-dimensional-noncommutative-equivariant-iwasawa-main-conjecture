@@ -1,0 +1,2025 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=155mm,textheight=237mm,centering,
+            headheight=14pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{microtype,booktabs,enumitem,fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={The One-Dimensional Noncommutative Equivariant Iwasawa Main Conjecture -- Sharp Determinant Tests and the Obstruction at Order 27},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Integral determinants and arithmetic trace congruences for cyclotomic extensions},
+  pdfkeywords={Iwasawa theory, equivariant main conjecture, reduced norms, transfer, p-groups}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape The one-dimensional equivariant main conjecture}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\addvspace{.53em}\@dottedtocline{1}{0pt}{1.95em}}
+\makeatother
+\setlist[enumerate]{leftmargin=2.1em,itemsep=3pt,topsep=4pt,parsep=2pt,label=\textup{(\roman*)}}
+\setlist[itemize]{leftmargin=1.6em,itemsep=3pt,topsep=5pt,parsep=2pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\nr}{\operatorname{nr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\SK}{\operatorname{SK}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\secno}[1]{\S\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+
+\title{\vspace{-1.6em}\LARGE\bfseries
+  The One-Dimensional Noncommutative\\[.12em]
+  Equivariant Iwasawa Main Conjecture\\[.52em]
+  \large\mdseries Sharp Determinant Tests and the Obstruction at Order 27}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd prime \(p\), a finite \(p\)-group \(P\) and an independent
+cyclotomic factor \(\Gamma\), we prove that the rational reduced norm
+for \(P\times\Gamma\) is an isomorphism. The integral \(K_1\) map is
+injective for abelian-by-cyclic groups, extraspecial groups and their direct
+products. For \(P=A\rtimes W\) with \(A\) abelian, \(W=(C_p)^r\) and
+\(I_W^{p-1}A=0\), we characterize injectivity, prove it for \(r\le2\) and
+exhibit a counterexample at rank three. For the metacyclic groups \(H_r\)
+the sharp numbers of subgroup determinants are \(r\) rationally and
+\(\lceil\log_2(r+1)\rceil\) integrally with normal subgroups. We prove the
+equivariant Iwasawa main conjecture without assuming \(\mu=0\) under
+explicit local hypotheses, including split actions of arbitrary rank.
+Independent cyclic base change of sufficiently large degree removes the
+local restrictions. For cyclic \(F/K\) of degree \(p\), an intrinsic unit
+\(D_{F/K}\in\F_p[[Y_K]]^\times\) detects existence for towers with an
+abelian subgroup of index \(p\) fixing \(F\). For \(C_9\rtimes_4 C_3\)
+its linear and quadratic moments determine the answer for all central
+lifts of the same abelian data.
+\end{abstract}
+
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\newpage
+
+\section{Main results}\label{sec:main}
+
+The equivariant Iwasawa main conjecture (EIMC) prescribes both the boundary of a
+rational \(K_1\) class and its reduced norm. When a characteristic element has
+been chosen, the remaining problem is to realize a ratio of determinants by
+one integral unit. Restriction to abelian subquotients gives units separately.
+To put them together one must control the coefficient of each orbit with
+the full order of its stabilizer. At order \(27\) the last such condition is a
+congruence of order three in \(\zeta_3-1\).
+
+Ritter and Weiss \cite{RW} and Kakde \cite{Kakde} proved the main conjecture
+under the Iwasawa \(\mu=0\) hypothesis. Johnston and Nickel \cite{JN}
+proved the abelian case without this hypothesis. We use their theorem on
+the abelian subquotients of auxiliary extensions. Varying those extensions
+makes it possible to compare fixed points before and after passage to a
+finite quotient. This comparison is the arithmetic step in the argument.
+
+\subsection{The tower and the two uniqueness questions}
+Let \(p\) be odd, \(K\) a totally real number field and \(M/K\) a finite
+Galois \(p\)-extension with group \(P\). Assume \(M\cap K_\infty=K\), where
+\(K_\infty/K\) is the cyclotomic \(\Z_p\)-extension. Put
+\[
+ \Lcal=MK_\infty,\qquad G=\Gal(\Lcal/K)=P\times\Gamma,\qquad
+ \Gamma=\Gal(K_\infty/K).
+\]
+Write \(X=1+T\) for a topological generator of \(\Gamma\), and set
+\[
+ R=\Z_p[[\Gamma]]=\Z_p[[T]],\quad k=\operatorname{Frac}R,\quad
+ \Lambda=R[P],\qquad Q=\mathcal Q(G)=k[P].
+\]
+All \(K_1\) groups are stable. For a finite set \(\Sigma\) containing the
+archimedean, ramified and \(p\)-adic places, let \(C_\Sigma\) be the canonical
+complex and \(\Phi_\Sigma\) the central element interpolating the truncated
+\(p\)-adic Artin \(L\)-functions, in the conventions of \cite[\S5]{JN}.
+The conclusion with uniqueness is
+\begin{equation}\label{eq:eimc}
+ \nr^{-1}(\Phi_\Sigma)=\{\xi\}\ \text{in }K_1(Q),
+ \qquad \partial\xi=-[C_\Sigma]\ \text{in } K_0(\Lambda,Q).
+\end{equation}
+For a specified \(x\) with \(\partial x=-[C_\Sigma]\), an \emph{integral
+correction} is a class \(w\in K_1(\Lambda)\) with \(\xi=xw\), using the
+natural map to \(K_1(Q)\). When a correction exists, all possible corrections form a coset
+of the integral kernel. A class can have many unit representatives.
+
+\begin{mainthm}[Determinants and separation]\label{thm:A}
+For every such \(P\) the reduced norm \(K_1(Q)\to Z(Q)^\times\) is an
+isomorphism. The map \(K_1(\Lambda)\to K_1(Q)\) is injective for
+abelian-by-cyclic groups, including nonsplit extensions, for both types of
+extraspecial groups, and for their finite direct products. For
+\(P=A\rtimes W\) with \(A\) abelian and \(W\) elementary abelian, the
+necessary and sufficient condition is given in
+Proposition~\ref{prop:action}. It holds if \(\dim_{\F_p} W\le2\) or if some
+\(w\in W\) satisfies \((w-1)A=I_WA\), where \(I_W\) is the augmentation
+ideal of \(\Z_p[W]\).
+
+For \(r\ge2\) let
+\[
+ H_r=\langle h,s\mid h^{p^r}=s^{p^{r-1}}=1,\quad shs^{-1}=h^{1+p}\rangle .
+\]
+A test at \(J\le P\) takes the determinant after restriction to \(J\) and
+abelianization. For \(H_r\) the \(r\) tests at
+\(\langle h,s^{p^j}\rangle\), \(0\le j<r\), are jointly injective and
+irredundant in this chain. The rational minimum over all subgroups is \(r\).
+The integral minimum over normal subgroups is
+\(\lceil\log_2(r+1)\rceil\). For extraspecial \(P\) both minima are two.
+\end{mainthm}
+
+Sections~\ref{sec:split}--\ref{sec:tests} prove \thm{thm:A}, including a
+finite minimization procedure for unrestricted integral lists. The finite
+image criterion in \secno{sec:image} applies even when the integral kernel
+is nontrivial.
+
+\subsection{Arithmetic results}
+Write \(D_v\) and \(I_v\) for decomposition and inertia in the finite
+extension \(M/K\), up to conjugacy. At a finite place \(v\), \(Nv\) is the
+residue field cardinality. We use \(v_p(p)=1\). A ramified tame place below
+means a ramified place away from \(p\).
+
+\begin{mainthm}[Local hypotheses]\label{thm:B}
+Equation~\eqref{eq:eimc} holds in each of the following cases, without a
+hypothesis on the Iwasawa \(\mu\)-invariant.
+\begin{enumerate}
+\item\label{loc:metacyclic}
+Let \(P=H_r\) and assume \(\mu_p\not\subset K_v\) for \(v\mid p\).
+At each ramified tame place let \(D_v\) lie in a conjugate of
+\(\langle h\rangle\) or of \(\langle s\rangle\). In the latter case require
+\(v_p(Nv-1)\ge r-2\).
+\item\label{loc:cubic}
+For \(P=H_2\) it suffices that every local \(p\)-th root of unity have
+trivial \(h\)-coordinate under reciprocity in \(P^{\ab}\). Away from \(p\)
+this excludes exactly the ramified places with \(D_v=P\).
+\item\label{loc:general}
+Let \(A\triangleleft P\) be abelian with \([P:A]=p^d\), \(d>0\).
+Assume \(\mu_p\not\subset K_v\) for \(v\mid p\), and at each ramified
+tame place require
+\begin{equation}\label{eq:residue}
+                    v_p(Nv-1)\ge d+\log_p|I_v|.
+\end{equation}
+For either extraspecial type of order \(p^{1+2d}\), \(d\ge2\), the bound
+\(v_p(Nv-1)\ge d\) suffices under the same hypothesis at \(p\).
+For \(d=0\) the abelian theorem applies without local hypotheses.
+\item\label{loc:rank}
+Let \(P=A\rtimes W\), with \(A\) a finite abelian \(p\)-group,
+\(W=(C_p)^r\) and \(I_W^{p-1}A=0\). At each finite place assume
+\(D_v\subseteq A\) or \(I_v\) is contained in a conjugate of \(W\).
+This allows trivial inertia and applies also at places over \(p\).
+There is no bound on \(r\).
+\end{enumerate}
+\end{mainthm}
+
+For example, the product of \(r\ge2\) copies of \(H_2\) has minimum abelian
+index \(p^r\). It satisfies the action hypothesis of
+\thm{thm:B}\ref{loc:rank}. At a place of full inertia in one complement
+factor we can have \(v_p(Nv-1)=1<r=d\). These groups are neither
+abelian-by-cyclic nor extraspecial, and the inequality
+\eqref{eq:residue} fails. Section~\ref{sec:rank} explains the cancellation
+that replaces the residue bound.
+
+\begin{mainthm}[Independent cyclic base change]\label{thm:C}
+Let \(M_0/K_0\) be a finite Galois extension with nonabelian \(p\)-group
+\(P\), where \(K_0\) is totally real. Suppose \(K/K_0\) is cyclic of degree
+\(p^m\) and \(M_0,K,(K_0)_\infty\) are linearly disjoint as a triple.
+Set \(M=M_0K\). For any abelian normal \(A\) of index \(p^d\) in \(P\),
+\eqref{eq:eimc} holds over \(K\) without local restrictions if
+\begin{equation}\label{eq:base}
+  m\ge \log_p\exp(P')+d-1\quad\text{when }P'\subseteq A,
+  \qquad\text{or}\qquad m\ge d\log_p|P'|\quad\text{in general}.
+\end{equation}
+Here \(P'=[P,P]\).
+\end{mainthm}
+
+\begin{mainthm}[Intermediate field criterion]\label{thm:D}
+For cyclic \(F/K\) of degree \(p\), put \(Y_K=\Gal(K^{\ab,p}/K)\) with all
+finite ramification allowed. There is a canonical unit
+\(D_{F/K}\in\F_p[[Y_K]]^\times\) whose image under multiplication by \(p\)
+on labels is \(1\). For an admissible one-dimensional pro-\(p\) tower with
+an abelian open subgroup \(J\) of index \(p\) fixing \(F\), the EIMC
+existence statement holds if and only if the image of \(D_{F/K}\) under
+transfer to \(Y_F\) followed by projection to \(J\) is \(1\).
+
+For \(p=3\), \(P=H_2\) and \(F=M^{\langle h\rangle}\), let \(\alpha\)
+be the \(h\)-coordinate on the abelianization and \(\gamma\) the cyclotomic
+projection. Equation~\eqref{eq:eimc} is equivalent to
+\(L(\alpha)=Q_2(\alpha)=0\), with moments defined in \eqref{eq:moments}.
+All central lifts with the same \(F,\alpha,\gamma\) therefore have the
+same EIMC truth value. On translates of the characters killing \(Y_K[3]\),
+the first moment is constant and the second obstruction is affine linear.
+\end{mainthm}
+
+At \(13\), inertia of order \(9\) can occur in a tame decomposition group of
+order \(27\). The criterion of \thm{thm:D} is exact even there. An
+independent cubic base change can split at \(13\), preserve the local
+extension and supply the congruence by \thm{thm:C}. The question over an
+arbitrary initial field with this decomposition group remains open here.
+
+\section{Splitting over the rational centre}\label{sec:split}
+
+\subsection{Descent of irreducible representations}
+
+Every irreducible character of \(P\) has a model over its field of values over \(k\). We give
+the descent argument using ordinary character theory \cite{Characters}. Work in a splitting
+field obtained by adjoining roots of unity of order the exponent. Induct on group order and
+pass to a faithful image. The centre is cyclic by Schur's lemma. In the noncyclic case there
+is a normal elementary abelian subgroup \(B\) of rank two containing the central order-\(p\)
+subgroup.
+
+Indeed a maximal abelian normal subgroup \(D\) is self-centralizing. Otherwise the nontrivial
+normal subgroup \(C_P(D)/D\) meets the centre of \(P/D\), giving an enlargement. If \(D\) is
+noncyclic, its \(p\)-torsion has an invariant flag starting with the central line (take fixed
+points in successive quotients).
+
+If \(D=\langle a\rangle\) has order \(p^b\), \(P/D\) embeds in the cyclic \(p\)-part of its
+automorphisms. In the nontrivial case \(b\ge2\). A lift \(y\) of the subgroup generator of
+order \(p\) acts by \(1+u p^{b-1}\), \(p\nmid u\). Then \(y^p\in D^p\), and the norm on \(D\)
+is the \(p\)-power map by the geometric sum for odd \(p\). Adjust \(y\) by an element of \(D\)
+to make \(y^p=1\). In the normal subgroup \(D\langle y\rangle\) the elements of order dividing
+\(p\) form precisely \(\langle a^{p^{b-1}},y\rangle\), which is characteristic there. This
+proves the assertion.
+
+The action on \(B\) is a nontrivial shear fixing the central line. A weight in a faithful
+irreducible is nontrivial on that line, so has orbit size \(p\). Its weight space gives an
+irreducible of the stabilizer, whose induction is the given representation, by the direct sum
+of weight spaces. Any Galois automorphism fixing the character fixes the central root and
+hence all the \(p\)-th roots, so fixes the weight and the character of its space. Thus the
+smaller character is defined over a subfield of the original field of values by induction.
+Inducing its model finishes the proof. Cyclic groups start the induction.
+
+Consequently
+\begin{equation}\label{eq:blocks}
+ k[P]\simeq\prod_{\chi\bmod\Gal}
+                      M_{\chi(1)}(k(\chi)),
+\end{equation}
+by the models and scalar extension to a splitting field. The cyclotomic degrees are the usual
+ones since \(k\subset\mathbb Q_p((T))\) and a finite constant basis stays independent
+coefficientwise. By Morita invariance and ordinary determinants on matrix blocks, this proves
+\thm{thm:A} on \(Q\), including surjectivity. The independent central factor is used in
+identifying the rational algebra with \(k[P]\).
+
+\subsection{The metacyclic blocks}
+
+For \(H_r\) write \(P(t)=C_{p^t}(h)\rtimes C_{p^{r-1}}(s)\), \(1\le t\le r\), with the same
+action. Passing from \(P(t)\) to \(P(t-1)\) \emph{retains the entire \(s\)-factor}. Set
+\(N=p^{t-1}\), \(c=h^N\) when \(t\ge2\). The new absolutely irreducible representations at
+this step are induced from
+\[
+ h\mapsto\xi,\quad s^N\mapsto\tau,\qquad
+ \operatorname{ord}\xi=p^t,\quad \tau^{p^{r-t}}=1.
+\]
+The orbit of \(\xi\) consists of all primitive roots with the same \(\xi^N=\zeta\). The
+stabilizer acts by a line since it is generated by the weight group and one element. The
+character on \(h^a s^b\) is zero unless \(N\mid a,b\), and otherwise is
+\(N\zeta^{a/N}\tau^{b/N}\), by summing the orbit. Thus in \eqref{eq:blocks} we start with
+\(k[C_p\times C_{p^{r-1}}]\) and add the blocks \(M_N(k(\zeta,\tau))\) over simultaneous
+Galois orbits of the pairs. The dimension increment is \(N^2(p-1)p^{r-t}\). This also
+identifies the primitive trace needed integrally.
+
+\section{Integral determinants and central quotients}\label{sec:kernel}
+
+\subsection{Split and collapsed classes}
+
+We prove directly that a unit with all determinants one is a finite product of unit
+commutators for the abelian-by-cyclic and extraspecial groups. \(R[P]\) is local. The
+augmentation ideal modulo \((p,T)\) is nilpotent by killing a central subgroup of order \(p\)
+and inducting, and the ring is complete. Hence units lift under group quotients and elementary
+elimination represents stable \(K_1\) classes by units. For a central order-\(p\) element
+\(c\in P'\) that is a single commutator, let
+\[
+ \bar P=P/\langle c\rangle,\quad D=R[P]/(\textstyle\sum_{i=0}^{p-1}c^i),
+ \quad O=\mathbb Z_p[\zeta_p][[T]],\quad\pi=c-1=\zeta_p-1\text{ in }D.
+\]
+Then \(D\) is free over \(O\) on coset lifts, \(D/\pi=\mathbb F_p[[T]][\bar P]\), and
+\(R[P]\hookrightarrow R[\bar P]\times D\). Indeed the intersection of the two kernels is zero
+on every \(c\)-coset (a constant vector of sum zero is zero). The ideal \((c-1)R[P]\) maps
+isomorphically to \(\pi D\). Powers of \(c-1\) tend to zero since \((c-1)^p\in p(c-1)R[P]\).
+
+The induction in \secno{sec:bridge} allows us to divide out lifts of finitely many commutators
+realizing the image in \(R[\bar P]\). It now suffices to deal with units trivial there, thus
+of form \(1+\pi^n d\) in \(D\), initially \(n=1\). Use \([u,v]=uvu^{-1}v^{-1}\).
+
+Call a conjugacy class of \(\bar P\) \emph{collapsed} when a lift \(g\) is conjugate in \(P\)
+to \(cg\), and \emph{split} otherwise. The latter classes lift to \(p\) distinct conjugacy
+classes. The additive conjugacy quotient of \(D\) is one copy of \(O\) per split class and one
+copy of \(O/\pi\) per collapsed class. In fact conjugation identifies basis vectors up to
+\(c\)-powers, and loops give exactly the relations \(1-\zeta_p^j\). The additive commutator
+submodule is the span of conjugation differences since \(uv-vu\) is such a difference on group
+labels.
+
+Write \(\cl\) for the map summing coefficients on conjugacy classes on the reduction modulo \(\pi\),
+\(a=\cl(\bar d)\), and \(F\) for the additive operator sending \(b[g]\) to \(b^p[g^p]\) over
+\(\mathbb F_p[[T]]\). Let \(S\) select the split coordinates. The trace equations at
+successive depths are
+\begin{equation}\label{eq:split}
+ S(a-Fa)=0\quad(n=1),\qquad Sa=0\quad(n\ge2).
+\end{equation}
+To prove them take \(\pi^{-n}\log(1+\pi^n d)\). The coefficient orders are
+\(n(i-1)-(p-1)v_p(i)\) at degree \(i\), nonnegative and tending to infinity. The surviving
+terms modulo \(\pi\) are \(d\) and, only at \(n=1\), \(-d^p\), since
+\(\pi^{p-1}/p\equiv-1\bmod\pi\).
+
+Under every representation with \(c=\zeta_p\) the trace is zero by the determinant identity
+for logarithms. Indeed, choose a stable lattice over the integers of a finite splitting field
+for the constant representations, apply the formal trace identity and substitute the
+convergent argument. Over a splitting field these traces separate the additive quotient by
+matrix commutators. Thus the free coordinates vanish integrally \emph{before reduction}.
+Finally \(\cl(\bar d^p)=Fa\) by cyclic rotation of words. This proves \eqref{eq:split}.
+
+For \(P(t)\) the split labels are just \(1,s^N,\ldots,s^{(p^{r-t}-1)N}\). Indeed conjugating
+by \(h\)-powers or \(s\)-powers supplies \(c\) at every other label, by
+\(v_p((1+p)^b-1)=1+v_p(b)\) for \(b\ne0\). Equivalently the primitive trace of
+\secno{sec:split} reads the polynomial in \(\tau\) on these labels multiplied by \(N\). Divide
+by \(N\) in characteristic zero and separate the \(\tau\)'s there. At \(r=t=2\),
+\eqref{eq:split} gives \(d_{00}\equiv\operatorname{aug}(\bar d)^p\) at level one, and
+\(d_{00}\equiv0\) later, where \(d_{00}\) is the identity coefficient. At \(t=2,r=3\) there
+are \(p\) split labels, even though at
+\(t=3,r=3\) there is only one.
+
+\subsection{First-order commutators}
+
+First specialize \eqref{eq:split} at \(T=0\). Put \(b=(1-F)a\). This vector is supported on
+collapsed classes and has coefficient sum zero. The kernel of \(1-F\) on the whole class space
+over \(\mathbb F_p\) is the identity line, since a high power sends every label to 1. That
+line can be corrected by a power of \(c\).
+
+Fix \(u\in P\), put \(L=C_{\bar P}(\bar u)\), and grade \(\mathbb F_p[L]\) by
+\(\lambda(x)\in\mathbb F_p\) defined by \([u,\tilde x]=c^{\lambda(x)}\). This is a
+homomorphism. Let \(\delta(x)=\lambda(x)x\). For a unit \(v\) of this ring, lift its
+coefficients and labels to a unit \(V\) supported on the preimage of \(L\). Then \([u,V]\) is
+trivial in the group quotient and its first coefficient is
+\begin{equation}\label{eq:derivative}
+ (\delta v)v^{-1}.
+\end{equation}
+We will use differences of such coefficients.
+
+\begin{lemma}[Differences]\label{lem:difference}
+The available changes in \(b\) include \([x]-[y]\) for any \(x,y\in L\) of nonzero grades,
+where brackets here denote class symbols in \(\bar P\).
+\end{lemma}
+
+\begin{proof}
+First, in the class space of \(L\), the grade-zero part of \(a_v=\cl_L((\delta v)v^{-1})\)
+equals \(F a_v\). To check this normalize \(v=1+z\) with \(z\) of augmentation zero and expand
+\(\delta z(1+z)^{-1}\). In a word of length \(i\), a primitive circular word of length \(e\)
+repeated \(l=i/e\) times contributes the product of its coefficients to the power \(l\), times
+\((-1)^{i-1}\) and the \emph{sum of the grades in the primitive word}. There are \(e\)
+rotations. Grade zero requires either that sum to vanish or \(p\mid l\). In the latter case
+the contribution is the Frobenius of the shorter one with \(l/p\) repeats, signs included.
+This calculation is valid degree by degree with a central variable on \(z\), then at 1 by
+nilpotence. Thus \(b_v\) is the projection of \(a_v\) onto nonzero grades, followed by passage
+to \(\bar P\)-classes.
+
+For equal nonzero grades take \(z=x-y\). More generally a homogeneous augmentation-zero \(z\)
+of nonzero grade \(i\) gives \(i z/(1+z)\). After the projection, all terms beyond \(iz\) are
+scalar multiples of strictly higher powers of \(z\) of nonzero grades. Apply the same
+operation to these powers in descending exponent order, starting below nilpotence. This
+realizes the desired difference using products and integer powers of commutators.
+
+For unequal grades it suffices also to compare \(x\) to \(x^j\) for \(p\nmid j\). In the
+cyclic algebra on \(x\), of dimension \(m=\operatorname{ord}(x)\), the map to nonzero grades
+in \eqref{eq:derivative} is additive on multiplying units. Its kernel consists of the
+homogeneous units. Indeed if \(\delta v/v\) has grade zero, some component of \(v\) is a unit
+by augmentation. Comparing in that grade forces the quotient to be the scalar grade, hence all
+other components vanish. The full unit count is \((p-1)p^{m-1}\) and the kernel count is
+\(p(p-1)p^{m/p-1}\). Thus the image is the entire sum-zero subspace of the \(m-m/p\)
+nonzero-grade coordinates by the preceding Frobenius identity. The image therefore contains
+the differences between \(x\) and each \(x^j\) of nonzero grade. This finishes the comparison.
+\end{proof}
+
+\subsection{Connecting the orbit lengths}\label{sec:bridge}
+
+Suppose \(A\triangleleft P\) is abelian and \(P/A\) is cyclic, generated by \(sA\). Then
+\(P'=(s-1)A\) in additive notation on \(A\). If \(P\) is nonabelian choose \(c\) of order
+\(p\) in \(P'\cap Z(P)\) by the fixed-point count. It is a single commutator. The quotient
+retains the given form, justifying induction starting with the abelian case.
+
+Every collapsed label can be connected by Lemma~\ref{lem:difference} to one in \(A/\langle
+c\rangle\). In fact take \(u,g\) with \([u,g]=c^j\ne1\). They share the partner \(ug\) with
+nonzero grades and hence their classes are connected. In the cyclic quotient one of \(uA,gA\)
+generates the subgroup spanned by both. Multiply the other by a power of the first to put it
+in \(A\), keeping its nonzero commutator with the first. This gives another difference allowed by the lemma.
+
+Write \(\sigma=\operatorname{Ad}s\) on \(A\). A collapsed \(a_0\in A\) has orbit length \(m\)
+modulo \(c\) with \(\sigma^m(a_0)=c^j a_0\), \(j\ne0\bmod p\). All collapsed labels of the
+same \(m\) share \(s^m\) as partner. In fact \emph{all lengths are connected}. Choose \(x\in
+A\) with \([s,x]=c\). The mixed element \(x s^m\) has commutators
+\[
+ [s,xs^m]=c,\qquad [a_0,xs^m]=c^{-j}.
+\]
+So Lemma~\ref{lem:difference} connects \(\bar a_0\) to \(\bar s\), even when \(s^m\) acts
+trivially on \(\bar x\). This realizes every sum-zero \(b\) on the collapsed classes and
+completes the constant calculation for abelian-by-cyclic groups.
+
+There is an independent way to check the passage between lengths. For \(m>1\) put
+\(B=\sum_{i=0}^{m-1}\sigma^i(a_0)\) in the integral group ring. The element \(1+B\) is a unit
+by augmentation since \(p\mid m\), and is invariant modulo \(c-1\). The first coefficient of
+\([s,1+B]\) is
+\begin{equation}\label{eq:bridge}
+ j\,\bar a_0/(1+\bar B).
+\end{equation}
+Each monomial of \(\bar a_0\bar B^q\) lifts to an element acted on by \(\sigma^m\) with
+multiplier \(c^{j(q+1)}\). For \(p\nmid q+1\) its orbit length modulo \(c\) is exactly \(m\),
+since a shorter length would have multiplier trivial after raising to the remaining
+\(p\)-power. For \(p\mid q+1\) it cannot be a collapsed label of length \(m\). The same
+exclusion applies to the Frobenius terms. No longer orbit occurs.
+
+The total of the \(b\)-coordinates at length \(m\) in \eqref{eq:bridge} is therefore \(j\),
+since \(m^q=0\) in \(\mathbb F_p\) for \(q>0\). Split coordinates have already vanished by
+\eqref{eq:split}. We can therefore remove each length total in descending order, using the
+differences to distribute it. At length one the total is zero automatically. The orbit sum
+supplies the relation between lengths that separate cyclic derivatives would miss.
+
+For an extraspecial \(P\) choose \(c\) generating \(Z(P)=P'\). The quotient is the symplectic
+space \(P/Z(P)\), with commutator form nondegenerate by definition of the centre. All nonzero
+labels are collapsed. Any two have a common partner outside the union of their orthogonal
+hyperplanes. Lemma~\ref{lem:difference} suffices, for either exponent. This completes the
+constant first-level calculation in both cases.
+
+\subsection{Power series and higher corrections}
+
+After these operations and the constant power of \(c\), the class vector \(a\) vanishes at
+\(T=0\). Remove its coefficients in increasing \(T\)-degree. At degree \(l\ge1\) the split
+coordinates vanish by \eqref{eq:split}, since Frobenius raises \(T\)-degree. For each
+collapsed representative \(g\) choose \(u_g\) with \([u_g,g]=c\). The factor \([u_g,1+tT^l
+g]\) supplies \(tT^l g\) to first order at that degree, by \eqref{eq:derivative}. For each
+\(g\) combine these factors in one commutator since the functions of \(g,c\) commute, so
+\([u_g,V_1 V_2]=[u_g,V_1][u_g,V_2]\) there. The inner units converge \(T\)-adically. We have
+now killed the class vector. Its remaining coefficient in the group basis is a sum of
+conjugation differences on \(\bar P\). Correct those by \([u,1+(c-1)E]\) whose coefficient is
+\((\operatorname{Ad}\bar u-1)\bar E\).
+
+At \(n\ge2\) use \eqref{eq:split} directly. The needed columns modulo \(\pi^{n+1}\), divided by \(\pi^n\), are
+\begin{equation}\label{eq:columns}
+ \begin{array}{ll}
+ [u_g,1+(c-1)^{n-1}t g] &\longmapsto \bar t\,\bar g,\\
+ {}[u,1+(c-1)^n E] &\longmapsto(\operatorname{Ad}\bar u-1)\bar E .
+\end{array}
+\end{equation}
+The first formula uses the exact numerator \((c-1)^n t g\) divided by \(1+(c-1)^{n-1}t g\).
+The second is immediate by subtraction. The first columns account for every collapsed class
+sum. The second span all class differences.
+
+For convergence keep the first-level product fixed. Use one new commutator per collapsed
+representative and one per conjugator. Right multiply the inner units by the new corrections.
+In \([u,VV']=[u,V]\,V[u,V']V^{-1}\), \(V\equiv1\bmod\pi\) for every new commutator. The other
+higher commutators are also 1 modulo \(\pi\), so their order does not affect the new
+coefficient. Equivalently approximate the fixed remaining target by this finite ordered
+product and take the error on its left. Inner units converge in \(R[P]\) by the power bound on
+\(c-1\). The limit matches in \(D\) and in \(R[\bar P]\), hence in the original ring. This
+finite commutator factorization proves the two integral injectivity assertions without any
+closure assumption on the commutator subgroup.
+
+\subsection{The integral kernel for split actions}\label{sec:action}
+The preceding proof constructs commutators. For a general split action we
+can decide injectivity by a finite test on the action itself. We first
+separate the power series variable from the finite group.
+
+\begin{lemma}\label{lem:constant}
+For any finite \(p\)-group \(P\), evaluation at \(T=0\) identifies the
+kernel of \(K_1(R[P])\to K_1(k[P])\) with
+\[
+ \SK_1(\Z_p[P])=\ker\bigl(K_1(\Z_p[P])\longrightarrow K_1(\Q_p[P])\bigr).
+\]
+\end{lemma}
+\begin{proof}
+A unit with trivial determinants has trivial constant determinants, and
+constant units give a section on the kernels by the splitting argument
+of \secno{sec:split}, also valid over \(\Q_p\). Divide by the constant
+unit. For a residual unit \(1+T^m a+O(T^{m+1})\), \(m\ge1\), every character
+trace on \(a\in\Z_p[P]\) vanishes. Character separation in characteristic
+zero implies that the sum of the coefficients on each class is zero.
+Consequently
+\(a=\sum_{g\in P}(\operatorname{Ad}g-1)b_g\)
+with \(b_g\in\Z_p[P]\), by differences within each class. Approximate the
+unit by an ordered product \(\prod_{g\in P}[g,V_g]\), starting with
+\(V_g=1\). Replacing each \(V_g\) by \(V_g(1+T^m b_g)\) changes the
+degree-\(m\) coefficient by \(a\), because all previous inner units are
+\(1\) modulo \(T\). Use the coefficient of the error at each step. The
+finitely many \(V_g\) converge, so the initial relative unit is a finite
+product of commutators. This argument evaluates integral representatives
+only, and requires no specialization of \(k\) at \(T=0\).
+\end{proof}
+
+In particular, the integral kernel vanishes for a direct product of groups
+for which it vanishes separately. Indeed, by Oliver's theorem
+\cite[Theorem~3]{Oliver}, the group in Lemma~\ref{lem:constant} is
+\begin{equation}\label{eq:oliver}
+ H_2(P,\Z)\bigg/\sum_{\substack{B\le P\\ B\ \mathrm{abelian}}}
+        \operatorname{im}\bigl(H_2(B,\Z)\longrightarrow H_2(P,\Z)\bigr).
+\end{equation}
+In the K\"unneth decomposition for a product, the mixed summand is the
+tensor product of the two abelianizations. Each elementary tensor comes
+from a product of cyclic subgroups, so it dies in \eqref{eq:oliver}.
+The remaining two summands give the factor quotients by projection and
+inclusion. This proves the direct product assertion of \thm{thm:A}.
+
+\begin{proposition}[Action criterion]\label{prop:action}
+Let \(P=A\rtimes W\) with \(A\) abelian and \(W\) elementary abelian.
+Put \(D=\Q_p/\Z_p\) and use additive notation on \(A,D\). The integral map
+is injective if and only if every family of homomorphisms \(c_w:A\to D\)
+satisfying
+\begin{equation}\label{eq:glue}
+ \begin{aligned}
+ c_{wv}(a)&=c_w(va)+c_v(a),\\
+ (w-1)b=(v-1)a&\quad\Longrightarrow\quad c_w(b)=c_v(a)
+ \end{aligned}
+\end{equation}
+has the form \(c_w(a)=\ell((w-1)a)\) for a single homomorphism
+\(\ell:I_WA\to D\). If \(I_W^2A=0\), put \(U=A/(pA+I_WA)\) and
+\[
+ \delta:W\otimes_{\F_p}U\longrightarrow I_WA,\qquad
+                  w\otimes\bar a\longmapsto(w-1)a .
+\]
+Then injectivity is equivalent to \(\ker\delta\) being spanned by its
+tensors of matrix rank at most two.
+\end{proposition}
+\begin{proof}
+By the universal coefficient theorem with divisible coefficients, the
+\(D\)-dual of \eqref{eq:oliver} consists of central extension classes in
+\(H^2(P,D)\) restricting trivially to every abelian subgroup. This dual
+detects vanishing since the multiplier is a finite \(p\)-group. Such an
+extension has commuting lifts of every commuting pair. Conversely, if this
+holds, the extension over each abelian subgroup is abelian and splits by
+divisibility of \(D\). We use the usual classification of central extensions
+and the universal coefficient theorem as in \cite{Brown}.
+
+Choose homomorphic lifts of \(A\) and \(W\). Conjugation of a lifted \(a\)
+by a lifted \(w\) differs from the lift of \(wa\) by \(c_w(a)\). Composition
+gives the first identity of \eqref{eq:glue}. The elements \((a,w),(b,v)\)
+commute exactly when \((w-1)b=(v-1)a\). Their lifts commute precisely when
+the central contributions \(c_w(b)\) and \(c_v(a)\) agree. Conversely, a
+family satisfying \eqref{eq:glue} gives such an extension by defining the
+product on \(D\times A\times W\) to be
+\[
+ (d,a,w)(e,b,v)=(d+e+c_w(b),\,a+wb,\,wv).
+\]
+The first identity ensures associativity. Changing the lift of \(A\) by
+\(\ell:A\to D\) subtracts \(\ell((w-1)a)\) from \(c_w(a)\). Changing the
+lift of \(W\) has no effect. A homomorphism on \(I_WA\) extends to \(A\)
+by divisibility, so this is the exact splitting criterion. In particular,
+if \((w_0-1)A=I_WA\), then \(c_{w_0}\) factors through that image and
+the second identity forces all the other maps to agree with it.
+
+For the rank bound, take \(W=\langle s,t\rangle\), allowing a trivial
+generator. By \eqref{eq:glue}, \(c_s\) and \(c_t\) descend to characters
+of \((s-1)A\) and \((t-1)A\) agreeing on the intersection. They define a
+single character on the sum \(I_WA\) by adding their values on the two
+summands. After adjusting the lift of \(A\), both \(c_s\) and \(c_t\)
+vanish. The first identity in \eqref{eq:glue} then forces \(c_w=0\) for
+all \(w\). This argument requires no bound on the augmentation ideal.
+
+Suppose \(I_W^2A=0\). Since \(w^p=1\), the binomial expansion gives
+\(p(w-1)A=0\). The second identity in \eqref{eq:glue} forces \(c_w\) to
+kill \(\ker(w-1)\), hence \(pA+I_WA\), and to have values in
+\(D[p]\simeq\F_p\). The first identity is now additivity in \(w\).
+Thus the families are linear functionals on \(W\otimes U\) vanishing on
+the differences \(w\otimes\bar b-v\otimes\bar a\) in \(\ker\delta\).
+These differences are precisely the tensors of rank at most two in that
+kernel. A functional comes from \(\ell\) exactly when it vanishes on the
+entire kernel. Duality gives the assertion.
+\end{proof}
+
+\begin{example}[The rank-three boundary]\label{ex:kernel}
+For \(r\) copies of \(H_2\) take \(A=(C_{p^2})^r\) with \(W=(C_p)^r\)
+acting on the corresponding coordinates by \(1+p\). The product of the
+standard generators of \(W\) has difference image \(pA=I_WA\). Equivalently,
+\(\delta\) retains the diagonal entries of a matrix and its kernel is spanned
+by off-diagonal matrix units.
+
+Now let \(W=U=\F_p^3\), identify \(W\otimes U\) with \(3\)-by-\(3\)
+matrices, and put \(Z=(W\otimes U)/\F_p I_3\). On \(A=U\oplus Z\) define
+\[
+                  w(u,z)=(u,z+\overline{w\otimes u}).
+\]
+Composition adds the acting vectors, \(I_WA=Z\) and \(I_W^2A=0\), so
+\(I_W^{p-1}A=0\) for every odd \(p\). The kernel of \(\delta\) is the
+scalar line. Each nonzero scalar matrix has rank three. The dual calculation
+above gives an integral kernel of order \(p\). With either tensor factor
+of dimension at most two this obstruction cannot occur under \(I_W^2A=0\).
+The arithmetic proof for \(I_W^{p-1}A=0\) requires only the determinant
+image, and thus also applies to this action under the stated place conditions.
+\end{example}
+
+\section{Sharp counts for subgroup determinants}\label{sec:tests}
+
+\subsection{Restriction and additive rank}
+
+For \(J\le P\), let \(\theta_J\) be the determinant after restriction to \(R[J]\) and
+abelianization, with target \(R[J^{\ab}]^\times\). We use the same notation over \(k\) for the
+rational tests. On the tower we use \(J\times\Gamma\). By the coset model
+for induction, evaluation of \(\theta_J\) at a linear character \(\lambda\)
+of \(J\) gives the determinant in \(\Ind_J^P\lambda\).
+In particular \(\theta_P=\mathrm{ab}\). In the abelian-by-cyclic case every irreducible comes
+by induction of a linear character of a subgroup containing \(A\), by taking an \(A\)-weight
+as in \secno{sec:split}. For \(H_r\) the subgroups containing \(\langle h\rangle\) form the
+indicated chain, which is jointly injective by \secno{sec:kernel}.
+In particular, for \(H_2\) the two tests are abelianization and restriction to \(\langle h\rangle\).
+
+A list has full additive rank if the induced linear characters span the character space in
+characteristic zero. A rational span can leave a torsion ambiguity in multiplicative
+equations. We resolve it below for the integral tests. Necessity of full rank follows already
+on exponentials of small elements. In the additive space on \(P\)-conjugacy classes a column
+for \(g\) maps to the sum of its conjugates on cosets fixed by \(g\), read in \(J^{\ab}\). If
+there is a rational null vector clear denominators, lift to \(v\in\mathbb Z_p[P]\), and use
+\(\exp(pv)\). Its tested determinants are 1, by trace and exponential, and some character has
+nonzero trace on \(v\), giving a nontrivial determinant in the exponential range.
+
+For \(H_r\) write \(n=r-1\), \(P_j=\langle h,s^{p^j}\rangle\). At a fixed \(s\)-exponent \(y\)
+put \(j=\min(n,v_p(y))\), with \(v_p(0)=\infty\). The conjugacy classes of \(h^x s^y\) on this
+slice are indexed by
+\begin{equation}\label{eq:slices}
+ 0\pmod {p^{j+1}},\qquad (v_p(x),\ p^{-v_p(x)}x\bmod p)
+               \quad(0\le v_p(x)\le j).
+\end{equation}
+Conjugation by \(h\) gives translations by \(p^{j+1}\), and by \(s\) gives all principal
+units. A subgroup has unique data
+\[
+ J=\langle h^{p^a},h^u s^{p^b}\rangle,\quad
+ 0\le u<p^a,\quad
+ v_p(u)+n-b\ge a .
+\]
+Here \(0\le a\le r\) and \(0\le b\le n\). This follows by projecting to the \(s\)-axis and
+using the geometric sum of valuation \(n-b\) in the closing power. For \(b=n\) take \(u=0\).
+Its derived group is \(\langle h^{p^{a+b+1}}\rangle\) (use 1 once the exponent reaches
+\(p^r\)). A label in \(J^{\ab}\) on this slice is a residue coset \(x_0+p^{a+b+1}\mathbb Z\)
+in the subgroup, read modulo \(p^r\). The corresponding row on classes has entries
+proportional to the \emph{numbers of elements of each class in that coset}, divided by their
+class sizes. This follows by counting conjugators, the common factor being \([P:J]\).
+
+Rescale the columns by the class sizes. It suffices to take \(y=p^j\) for \(j<n\) and \(y=0\)
+for \(j=n\). Powering by an integer prime to \(p\) permutes classes and abelianized labels
+compatibly and identifies all slices with the same \(j\).
+
+\subsection{Rational minimality for arbitrary subgroups}
+
+For each \(0\le j\le n\) take a rational determinant tuple which on the irreducibles of
+\(h\)-order \(p^{j+1}\) has value the scalar action of \(h^{p^j}\), and is 1 elsewhere. It is
+equivariant, hence exists by \eqref{eq:blocks}, and is nontrivial. If \(a\le j\), all weights
+in the restriction to \(\langle h^{p^a}\rangle\) of any induced linear test from \(J\) are
+conjugate, by the coset model. If one belongs to the indicated stratum then they determine
+that order for every constituent and the same primitive \(p\)-th root on \(h^{p^j}\). The
+number of constituents with multiplicity is \(p^{a+b-j}\) by degrees, so the product can be
+nontrivial only when \(a+b=j\).
+
+If \(a>j\), sum the characters of this stratum with a fixed primitive scalar over \emph{all}
+choices of the \(s^{p^j}\)-weight. On \(J\) their sum is independent of that scalar. Indeed
+summation kills every nonzero \(s\)-exponent by \secno{sec:split} and the remaining
+\(h\)-powers in \(J\) are multiples of \(p^{j+1}\). The same argument for \(j=0\) uses
+linear characters. Frobenius reciprocity gives equal total multiplicities for each primitive scalar,
+whose product is 1. Thus a rationally injective list needs an index \(p^j\) for every \(j\),
+and the chain attains this.
+
+\subsection{An integral criterion for arbitrary subgroups}
+
+One must include \(P\) itself. The element \(s^{p^{r-2}}\) has order \(p\), is nontrivial on
+abelianization, and its commutators with \(P\) are central of order dividing \(p\). Transfer
+to any maximal subgroup is 1. Outside the subgroup the single coset cycle gives its \(p\)-th
+power. Inside the subgroup the product of conjugates has also a commutator raised to \(\binom
+p2\), again trivial. Transfer transitivity handles all proper subgroups.
+
+Together with \(P\), full additive rank as computed by \eqref{eq:slices} is \emph{necessary
+and sufficient}. Necessity was proved by exponentials. For sufficiency a full-rank integer
+multiplicity matrix on irreducibles has a nonsingular square row minor. Its adjugate shows
+that every irreducible determinant in the kernel is a root of unity. The argument below
+eliminates these remaining values.
+
+For \(j=1,\ldots,n\), suppose the determinants factoring through \(P(j)\) are 1, starting with
+\(\theta_P\). In \(P(j+1)\) lift the known trivial class on \(P(j)\) by dividing out
+commutators as in \secno{sec:kernel}. Then the new determinants lie in \(1+p^j\pi\,\mathbb
+Z_p[\zeta_{p^{r}}][[T]]\). Indeed the traces of all powers of the relative coefficient \(d\)
+from \secno{sec:kernel} in a new representation of \secno{sec:split} are divisible by \(p^j\),
+and Newton's identity for \(e_l\) gives \(l e_l\in p^j\mathbb Z_p[\zeta_{p^{r}}][[T]]\). Use
+\(l-(p-1)v_p(l)\ge1\) on the terms of \(\det(1+\pi d)-1\). These principal units have no
+torsion for \(j\ge1\), by the exponential range. Consequently \emph{full additive rank plus
+\(\theta_P\)} suffices for integral injectivity, applying this argument successively at every
+\(j\ge1\).
+
+This also gives an exact minimization by finite ranks in the absence of normality. For each
+candidate \(J\) and each of the \(r\) slices retain the rational row space described after
+\eqref{eq:slices}. Start with the tuple of row spaces of \(P\). At each step form all
+componentwise sums with one candidate tuple, merging equal tuples. The first step with all
+spaces full, counted including the initial \(P\), is the exact unrestricted minimum. Keeping a
+predecessor gives a minimizing list. This recursion terminates by the following closed normal
+bound.
+
+\subsection{The minimum for normal subgroups}
+
+Put \(\Omega_i=\langle h^{p^i},s^{p^i}\rangle\). Use the list starting at \(i=0\) and taking
+\(i_{\mathrm{next}}=2i+1\) while \(i\le n\). Its intervals \([i,2i]\) cover all heights. For
+additive rank at slice \(j\), the row of \(\Omega_i\) at any participating \(x\) distinguishes
+its class in \eqref{eq:slices} if \(i\le j\le2i\) and \(p^i\mid x\), since its derived
+subgroup translates by multiples of \(p^{2i+1}\). For \(v_p(x)=l<i\) use the earlier interval
+containing \(l\). Its subgroup contains the label and the entire residue coset belongs to just
+that class. Thus every column can be isolated. This proves integral sufficiency. The rational
+torsion witnesses above explain why the shorter list can lose rational information.
+
+For the lower bound, at \(j\) consider contrasts among the \(p\) labels \(x=t p^j\bmod
+p^{j+1}\) on that slice. A subgroup with \(b>j\) misses it, and with \(a+b<j\) cannot
+distinguish these labels. For a normal subgroup \(a\le b+1\) by conjugation by \(h\) (also
+true for \(b=n\)). Hence each normal test can only help on \([b,2b+1]\). The extra endpoint
+when \(a=b+1\) costs a test at the starting height if this is the first uncovered height.
+
+At height \(b\), if \(a=b+1\), a subgroup sees at most one of the \(p\) labels under
+comparison, since at a fixed \(s\)-exponent its \(h\)-coordinates lie in one residue modulo
+\(p^{b+1}\). If that subgroup is the only test available at the first uncovered height \(b\),
+the rank fails.
+
+More formally, sort the tests by \(b\) and let \(R_0=0\). Let \(R_i\) be the maximum of
+\(R_{i-1}\) and \(a_i+b_i+1\), an upper bound for the first height beyond their reach. Discard
+tests starting beyond \(n\). For a successful list with \(R_{i-1}\le n\), one must have
+\(b_i\le R_{i-1}\). At equality with \(a_i=b_i+1\), some further test must have
+\(b_{i+1}=b_i\) since \(p\ge3\). Count the two together. They achieve at most \(2R_{i-1}+2\),
+bounded by two applications of \(R\mapsto2R+1\). In every other case one application suffices.
+Once \(R_i>n\) the lower bound follows. Thus \(m\) tests cover at most \(2^m-1\) heights
+starting from zero.
+
+In the chain \(a=0\), only \(b=j\) can help at \(j\), proving irredundancy. For \(r=3\) the
+normal minimum is two, attained by \(P,\Omega_1\), whereas \(P,\langle h\rangle\) misses
+height one. In fact this pair with \(\Omega_1\) is the unique minimum even without normality
+at \(r=3\). The second subgroup needs \(a+b\ge2\) at height two, \(b\le1\) at height one, and
+\(a\le1\) since otherwise at height one it sees at most one of the \(p\) labels. Thus
+\(a=b=1\), and \(u=0\) is required to meet those labels.
+
+\subsection{Two tests for an extraspecial group}
+
+For extraspecial \(P\) of order \(p^{1+2d}\), \(P\) and one maximal abelian subgroup \(A\)
+suffice. Each nontrivial central weight has just one irreducible, of degree \(p^d\), as its
+extensions to \(A\) are transitively permuted by \(P/A\) with trivial stabilizer by the
+symplectic pairing. The sum of squares accounts for all characters. This gives
+\(k[P^{\ab}]\times M_{p^d}(k(\zeta_p))\) and the integral injection by \secno{sec:kernel}. A
+single proper subgroup misses a conjugacy class outside a maximal subgroup containing it,
+while \(P\) alone loses the central difference.
+
+\section{The determinant image and stabilizer divisibility}\label{sec:image}
+
+We begin over \(\mathbb Z_p\) and pass to \(R\) in \secno{sec:completed}. Let \(A\triangleleft P\) be
+abelian. Given multiplicative Galois-equivariant values \(t\) on the additive group of virtual
+characters, suppose for \(A\le J\le P\) that
+\[
+ u_J\in\mathbb Z_p[J^{\ab}]^\times,\qquad
+ \lambda(u_J)=t(\Ind_J^P\lambda)
+\]
+for every linear character \(\lambda\) of \(J\). The units are unique and conjugation
+compatible. Put \(W=N_P(J)/J\), denote by \(J_D\) the preimage of \(D\le W\) in the
+normalizer, and use label transfer \(V\) from larger to smaller subgroups. Write \(\mu(D)\)
+for the subgroup-lattice M\"obius function from \(1\) to \(D\). For \(g\in J_D\), choose
+representatives \(r_i\) of the left cosets
+of \(J\) in \(J_D\) and write \(g r_i=r_{\sigma(i)}a_i\).
+The determinant
+label is \(\prod_i a_i\bmod J'\). It is the transfer of \(g\), since cycles
+of a \(p\)-element have positive sign for odd \(p\).
+
+\begin{theorem}[Finite determinant image]\label{thm:image}
+The tuple \(t\) is realized by the determinants of one integral unit \emph{if and only if}, for every such \(J\),
+\begin{equation}\label{eq:trace}
+ q_J=\sum_{D\le W}\mu(D)V_{J_D,J}(u_{J_D})
+                     \in \tr_W\mathbb Z_p[J^{\ab}].
+\end{equation}
+\end{theorem}
+
+Trace means the sum over the group, and its image in the invariants is an ideal. A coefficient
+on each orbit must be divisible by the stabilizer order, and this suffices by tracing one
+representative. For cyclic \(W\) only 1 and the order-\(p\) subgroup contribute.
+
+Recall that \(\mu(D)=0\) unless \(D\) is elementary abelian of rank \(l\), when it equals
+\((-1)^l p^{l(l-1)/2}\). For a proof, use the defining zero sum over every nontrivial subgroup
+lattice. In a nontrivial \(p\)-group choose a central line \(C\). Group elementary subgroups
+by their span with \(C\). In an elementary span of rank \(l\) one has itself and \(p^{l-1}\)
+complements to \(C\), giving zero by this formula. This verifies the recursion.
+
+\subsection{Necessity by coset expansion}
+
+Expand the coset determinant for \(P/J\) as choices of a group element from a unit at each
+coset for which the resulting left moves permute the cosets. Right translation by \(W\) acts
+on choices, conjugating the product of transition labels according to the right action. The
+\(D\)-fixed choices correspond to choices on \(P/J_D\). Indeed the element chosen is constant
+on each \(D\)-orbit, and each move between blocks is a bijection commuting with the regular
+right \(D\)-action. Its internal translation has positive sign and the block size is odd.
+Multiplying all lifted transitions gives precisely transfer of the product downstairs, by the
+coset definition. For a choice with stabilizer \(S\le W\) let \(a\) be its signed coefficient
+on the quotient by \(S\). Its combined coefficient in \eqref{eq:trace} is
+\[
+ \sum_{D\le S}\mu(D)a^{[S:D]}.
+\]
+This is divisible by \(|S|\). For nonnegative integers \(a\) it counts freely stabilized
+colourings of the regular \(S\)-set by inclusion-exclusion, and such colourings occur in free
+orbits. Use continuity for \(a\in\mathbb Z_p\). Summing translates proves necessity.
+
+\subsection{Sufficiency by central reduction}
+
+We induct on \(|P|\), with the abelian case settled by \(u_P\). We may enlarge \(A\) to a
+maximal abelian normal subgroup because this discards some hypotheses. Its action quotient
+\(P/C_P(A)\) is nontrivial. Take \(s\) central and nonidentity modulo the kernel of this
+action. The nonzero subgroup \((s-1)A\) is \(P\)-stable and contains a \(P\)-fixed element
+\(c\) of order \(p\). In particular \(c=[s,x]\) for some \(x\in A\).
+
+Tests descend under \(P\to P/\langle c\rangle\) by inflation, since all tested subgroups
+contain \(c\) and normalizers and cosets correspond. Lift a realizing quotient unit and divide
+out its determinants. Every strict transfer kills \(c\) by centrality and the index. Thus the
+strictly transferred terms of the initial and realizing tuples coincide. Subtract
+\eqref{eq:trace} first and divide by the invariant realizing unit. The residual units, still
+written \(u_J\), satisfy \(u_P=1\) and
+\begin{equation}\label{eq:relative}
+ u_J-1\in (c-1)\mathbb Z_p[J^{\ab}]\cap\tr_W\mathbb Z_p[J^{\ab}]
+               =(c-1)\tr_W\mathbb Z_p[J^{\ab}].
+\end{equation}
+For the equality, group the \(W\)-orbits into strings under multiplication by \(c\). On a
+stationary orbit a zero sum over every \(c\)-coset forces coefficient zero. On a string of
+length \(p\) the coefficients have sum zero and the same stabilizer divisor, retained by
+partial sums. The case \(c=1\) in \(J^{\ab}\) is immediate.
+
+Every irreducible is induced from a linear character of some subgroup containing \(A\). If the
+\(A\)-weights are not all equal, take the proper stabilizer of one and argue by induction on
+the group order. If \(A\) acts by scalars, pass to the faithful image. In a nonabelian image a
+noncentral element central modulo the centre generates with the centre a normal abelian
+subgroup acting nonscalarly. Its weight stabilizer still contains the scalar image of \(A\),
+so the same induction applies on pulling back. This proves the assertion. In particular the
+residual values are principal units.
+
+\subsection{The logarithm and the remaining torsion}
+
+Put \(\Delta=c-1\). We have \(\Delta^p=-p\Delta v\) with \(v\equiv1\bmod\Delta\) a unit, so
+\(\Delta^i/i\) belongs to \(\Delta\mathbb Z_p[P]\) and tends to zero. Indeed
+\(\lfloor(i-1)/(p-1)\rfloor-v_p(i)\ge0\) tends to infinity. Equation \eqref{eq:relative} gives
+\(\log u_J\) in the trace ideal by applying this bound in \(J^{\ab}\).
+
+Let \(b\) be the characteristic-zero class vector with \(\chi(b)=\log t(\chi)\), defined over
+\(\mathbb Q_p\) by character separation and equivariance. For \(g\in P\), take \(J=A\langle
+g\rangle\). Then \(gJ'\) is one \(J\)-class because \(J'=[g,A]\). Every conjugator taking
+\(g\) into \(gJ'\) normalizes \(J\) and can be adjusted by \(J\) to centralize \(g\). Thus
+\[
+ [\bar g]\log u_J=[C_P(g):C_J(g)]\,b_{[g]},\qquad
+ |W_{\bar g}|=[C_P(g):C_J(g)].
+\]
+The first equality follows by evaluating on the linear characters of \(J\) and using the
+induction formula. The full trace divisor gives \emph{integrality} of \(b\). The inflated
+characters show it is in the kernel of projection modulo \(c\).
+
+For the class map \(\phi\) over \(\mathbb Z_p\) this kernel is \(\phi(\Delta\mathbb Z_p[P])\)
+by lifting conjugators. It equals \(\phi\log(1+\Delta\mathbb Z_p[P])\). The latter is a closed
+additive subgroup by compactness and the trace-log identity, hence \(\mathbb Z_p\)-linear. It
+lies in the former by the power bound, and contains \(\phi(\Delta^2\mathbb Z_p[P])\) by the
+exponential series and \(2i-(p-1)v_p(i!)\ge i+1\). Modulo this log image, expansion of
+\(\log(1+\Delta g)\) gives
+\(\phi(\Delta g)=\phi(\Delta g^p)\), since all other terms beyond degrees 1 and \(p\) have
+\(i-(p-1)v_p(i)\ge2\) and \(\Delta^p/p\equiv-\Delta\bmod\Delta^2\). Iteration reduces every
+symbol to \(\phi(\Delta)\), and that is zero in this quotient by starting with \(x\) conjugate
+to \(cx\). This proves the equality.
+
+Remove a relative unit realizing \(b\). Relation \eqref{eq:relative} still holds after
+subtraction. The \(u_J\)'s have augmentation one by inflation and zero logarithm. Their
+evaluations are \(p\)-power roots of unity by powering into the exponential range.
+
+Fourier inversion puts the coefficients in a \(p\)-power cyclotomic number field with
+denominators dividing \(|J^{\ab}|\). They are in \(\mathbb Z_p\), hence fixed by the full
+cyclotomic Galois group by total ramification at \(p\), and are therefore integers. Complex
+orthogonality gives sum of squares one. Each unit is therefore a single group element, with
+sign fixed by augmentation. For proper \(J\), \(N_P(J)/J\ne1\) by the fixed-point count on
+\(P/J\) for \(J\), so a nonidentity label violates \eqref{eq:relative} at the identity
+coefficient. The top unit is 1. Monomial induction concludes the proof.
+
+This finite argument is an image calculation. The use of a central commutator to generate the
+logarithm image here does not give the kernel calculation of \secno{sec:kernel} for general
+\(P\).
+
+\subsection{Passage to the completed algebra}\label{sec:completed}
+
+Consider a tuple \(v_J\in R[J^{\ab}]^\times\) for \(A\le J\le P\). Impose the following
+conditions at every finite level \(P\times\Gamma/\Gamma^{p^l}\), \(l\ge0\), retaining the full
+finite cyclotomic factor in the tested subgroups.
+
+\begin{enumerate}
+\item Evaluations on linear characters respect all integral relations between the
+corresponding induced characters, multiplicatively. Equivalently a relation \(\sum
+n_\lambda\Ind\lambda=0\) gives product of the evaluations to powers \(n_\lambda\) equal to 1.
+The values are equivariant because the group-ring coefficients are over \(\mathbb Z_p\).
+\item All the sums \eqref{eq:trace} are traces with the full stabilizer divisors.
+\end{enumerate}
+
+The map \(w\mapsto(\theta_J w)_J\) onto these tuples is surjective. Its kernel is the integral
+determinant kernel. In particular it is a bijection whenever the integral kernel vanishes, in
+particular in the injective cases of \thm{thm:A}. To see this, the induced characters generate
+the entire integral character group by the weight argument in \secno{sec:image}, so the first
+condition defines \(t\) uniquely. All subgroups containing \(A\times\Gamma/\Gamma^{p^l}\) are
+exactly the tested ones. Apply \secno{sec:image} at each level and lift realizing units to
+\(R[P]\). Their closed solution sets have the finite intersection property by taking the
+maximum level and projecting, so there is one realizing unit by compactness.
+
+For the kernel the same monomial argument over a splitting field with the cyclotomic variable
+retained recovers all determinants on \(P\). No identification of algebraic \(K_1\) with an
+inverse limit of \(K_1\)'s is needed.
+
+For a tuple coming from a rational central ratio this gives an exact
+integral correction test. The induced character relations hold automatically.
+The problem is to prove \eqref{eq:trace} with the correct divisor at
+every label. We use two methods, projection from larger Galois groups
+and determinant norms under cyclic base change.
+
+\section{Arithmetic ratios on simultaneous finite covers}\label{sec:arithmetic}
+
+\subsection{Normalization and abelian restrictions}
+
+We use Johnston--Nickel \cite[Theorem~1.1, (4.2)--(4.3), (5.2)--(5.6),
+Propositions~5.2 and~5.3]{JN}, abbreviated JN. In this section we may
+work on any totally real, finitely ramified, one-dimensional pro-\(p\)
+extension \(\Lcal/K\) containing \(K_\infty\), with finite kernel over
+\(\Gamma\). Inverting the nonzero elements of the power series ring of an
+open central procyclic subgroup gives \(\mathcal Q(G)\). The localization
+sequence has exact segment
+\[
+ K_1(\Z_p[[G]])\longrightarrow K_1(\mathcal Q(G))
+ \xrightarrow{\partial}K_0(\Z_p[[G]],\mathcal Q(G))\longrightarrow0 .
+\]
+The class of \(C_\Sigma\) is represented by
+\(R\Gamma_c(G_{K,\Sigma},\Z_p[[G]]^\#(1))[3]\), where the superscript
+indicates the inverse group action. Its cohomology in degrees \(-1,0\)
+consists of the Galois group of the maximal abelian pro-\(p\) extension
+of \(\Lcal\) unramified outside \(\Sigma\), and \(\Z_p\), respectively.
+Both the class and the analytic element are functorial under restriction
+and finite normal quotient. We use the conventions of
+\cite[Conjectures~5.4 and~5.7]{JN} for existence and uniqueness.
+
+Choose \(x\) with boundary \(-[C_\Sigma]\), and put
+\[
+ f=\Phi_\Sigma/\nr x .
+\]
+After restriction to any open subgroup and projection to its abelianization the ratio is the
+image of an integral abelian unit, by JN's abelian theorem and exactness. The commutator
+subgroup is finite since it lies in the finite cyclotomic kernel. In JN coordinates a unit is
+evaluated by \(g\mapsto\rho_\chi(g)\bar g\), with cyclotomic projection \(\bar g\), as also
+follows on the centre from the defining \(\gamma_\chi\) and then by reduced norm. Monomial
+induction in a finite quotient as in \secno{sec:image} shows each \(j_\chi(f)\) is a power
+series unit over the ring of integers of a finite coefficient field. For an intermediate field
+the cyclotomic variable is carried to the corresponding power of the original variable.
+Evaluating the multiplicative variable at 1 gives compatible finite tuples with all the
+integral abelian units. In particular, the series being specialized is the integral ratio. The
+separate numerator and denominator can have zeros or poles.
+
+\subsection{Adding Euler factors}\label{sec:euler}
+
+We need to preserve this ratio while enlarging the set of places. For an extra unramified
+\(v\nmid p\), let \(q=Nv\), \(g\) be arithmetic Frobenius and \(e=1-q^{-1}g\). It is
+invertible in the localization by a geometric sum since a sufficiently high \(p\)-power of
+\(g\) belongs to the central procyclic subgroup with nontrivial cyclotomic image. At the
+interpolation weight \(1-m\) for positive multiples \(m\) of \(p-1\) the Euler factor is
+\(\det(1-q^{m-1}\rho_\chi(g))\). This is the specialization of \(\nr(e)\).
+Indeed JN (5.3) expresses \(L_{p,\Sigma}(1-s,\chi)\) using the series
+argument \(u^s-1\), where \(u=\kappa(\gamma)\) for a generator \(\gamma\).
+In JN (5.5)--(5.6) we therefore specialize \(X\) to \(u^m\). Since
+\(p-1\mid m\), the cyclotomic part of \(g\) then contributes \(q^m\).
+Clearing denominators and using accumulation in the open disc yields
+\(\Phi_{\Sigma+v}=\Phi_\Sigma\nr(e)\).
+
+Before the shift the compact-support localization triangle has terms for the enlarged set, the
+original set and the residue field, in that order. The last term is \(1-qg^{-1}=-qg^{-1}e\) in
+degrees 0 and 1 by the procyclic finite-field Frobenius resolution applied to
+\(\Z_p[[G]]^\#(1)\). Its class is \(-\partial[e]\) since the cokernel is in degree 1. The shift
+by three in JN (5.2) gives \(\partial[e]=[C_\Sigma]-[C_{\Sigma+v}]\). Thus adjusting \(x\) to
+\(x[e]\) preserves exactly the same ratio.
+
+\subsection{One family for all finite covers}\label{sec:family}
+
+Take the compositum of the tower with any finite list of Galois \(p\)-extensions and enlarge
+\(\Sigma\) as needed. The compositum is still admissible (odd degree also preserves total
+reality). A characteristic preimage upstairs projects to the adjusted one up to an integral
+\(K_1\) image by JN (4.2). Correct by lifting the inverse error. The completed pro-\(p\) group
+ring is local by the finite augmentation test, so an integral class is represented by a unit,
+and units lift under group quotients.
+
+For each finite Galois \(p\)-extension, call a tuple \emph{admissible} if it comes from a
+characteristic preimage on its cyclotomic compositum. The admissible tuples form one coset of
+the image of finite integral determinants by JN (4.2), unit lifting and the Euler calculation.
+This coset is compact and any two admissible tuples differ by an integral
+determinant. Projection from a larger compositum gives an admissible tuple. Compatibility and the prescribed
+original tower data are closed conditions on the product of these compact sets. Each finite
+sublist is fulfilled by the common compositum construction, so compactness gives the asserted
+family. This restriction to admissible tuples is essential for independence in
+\secno{sec:intrinsic}.
+
+More generally, a \emph{compatible family} consists of equivariant
+multiplicative character values on all finite Galois \(p\)-extensions,
+compatible under inflation, with induced linear evaluations realized by
+integral abelian units at every subgroup. We call the family just constructed
+an \emph{arithmetic family}. The distinction will be important at order
+\(27\). Induction of characters gives compatible families over intermediate
+fields by transitivity. Indeed the normal closure of a finite Galois
+\(p\)-extension over such a field has \(p\)-power degree over \(K\), by taking
+the compositum of the conjugates over the normal closure of the field.
+
+For each intermediate field \(F\) we obtain an integral unit \(u_F\) on \(Y_F\), the maximal
+abelian pro-\(p\) Galois group over \(F\) with all finite ramification allowed. This follows
+from compatible finite quotients and character separation. Inclusion on abelianizations
+\(\iota_{F,E}:Y_F\to Y_E\) for \(F/E\) is idelic norm, and transfer \(V_{E,F}\) is extension
+of ideles. Both commute with projection to realizations retaining the intermediate fields.
+
+On labels, which we write additively, the two maps satisfy
+\[
+ \iota_{F,E} V_{E,F}=[F:E],\qquad
+ V_{E,F}\iota_{F,E}=\sum_{w\in\Gal(F/E)} w
+       \quad\text{if \(F/E\) is Galois}.
+\]
+The first identity holds without normality. On measures, maps of labels
+always denote pushforward. A measure means an element of the completed
+group ring, determined by its compatible coefficients on finite quotients.
+
+\subsection{Recovering the completed determinant}\label{sec:return}
+
+If on a cofinal system of finite levels of \(G\) the tuple is an integral determinant,
+compactness of \(\Z_p[[G]]^\times\) gives one unit realizing all finite evaluations (lift from
+common refinements). Apply this also to all twists of a fixed character by finite cyclotomic
+characters. The two integral series \(j_\chi(f)\) and \(j_\chi(\nr w)\) agree at all
+\(p\)-power roots minus one. A nonzero difference has a first coefficient of minimal
+valuation, which gives a uniquely minimal term at arguments of sufficiently small positive
+valuation, by discreteness in a fixed coefficient field. Thus the series agree. Separation
+gives \(f=\nr w\). Then \(x[w]\) has the required boundary and norm. For the independent
+product towers, \secno{sec:split} gives \eqref{eq:eimc}.
+
+\section{Projection and the general residue bound}\label{sec:projection}
+
+\subsection{Actual torsion and fixed labels}\label{sec:roots}
+
+We use local and global reciprocity, with the usual functoriality of
+idelic norms and transfer \cite{Local,NSW}. The use of all finite
+ramification in \(Y_F\) matters. A torsion label of a finite quotient
+need not lift to a torsion element of \(Y_F\).
+
+For totally real \(F\) and \(b\ge1\), local reciprocity identifies
+\begin{equation}\label{eq:roots}
+ Y_F[p^b]=\prod_{w\ \mathrm{finite}}\mu_{p^b}(F_w).
+\end{equation}
+A global non-\(p^b\)-power remains such over \(F(\mu_{p^b})\). Otherwise the real root lies
+there and centrality of complex conjugation makes every conjugate over \(F\) real, hence
+identical. Chebotarev applied to a nonidentity translation of the splitting field over the
+cyclotomic field detects the nonpower locally away from any finite set.
+
+In the idele class group the closure of the connected positive archimedean part is
+\((V\times\overline{E^+})/E^+\), where \(V\) is the positive archimedean product and
+\(\overline{E^+}\) is the closure of totally positive units in finite units, using the open
+subgroup for the narrow class group. The quotient is profinite.
+
+The pro-\(p\) part of this unit closure is the full pro-\(p\) completion of \(E^+\) by the
+local nonpower test on each finite group \(E^+/(E^+)^{p^b}\). Any global root of a positive
+unit is positive and a unit. Hence that part is free over \(\mathbb Z_p\), and diagonal units
+map isomorphically modulo \(p\).
+
+It follows that the indicated connected closure is uniquely \(p\)-divisible. Adjust a
+representative by a diagonal unit to divide, and if a \(p\)-multiple is diagonal the diagonal
+element was already a \(p\)-multiple of a diagonal unit. The discarded prime-to-\(p\)
+profinite part is uniquely \(p\)-divisible too.
+
+Class field theory now lifts a class killed by \(p^b\) uniquely to such an idele class. Its
+representing idele has \(p^b\)-power global, hence a global \(p^b\)-power by the local test.
+Divide by that global root. Global \(\mu_{p^b}(F)\) is trivial, proving \eqref{eq:roots}. In
+particular transfer is injective on this torsion by diagonal inclusion.
+
+In fact \(V_{E,F}\) is injective on all of \(Y_E\), since its kernel is
+killed by \([F:E]\). For a Galois extension \(F/E\) of group \(W\) we have
+\begin{equation}\label{eq:invariants}
+                        V_{E,F}:Y_E\xrightarrow{\sim}Y_F^W .
+\end{equation}
+Indeed, the kernel from the idele class group to \(Y_F\) is uniquely
+\(p\)-divisible by the preceding argument. Its first \(W\)-cohomology
+vanishes by averaging, so invariants lift to idele classes. Hilbert's
+Theorem~90 lifts invariant idele classes to invariant ideles, and these are
+the extended ideles from \(E\). Compactness gives the topological assertion.
+
+\subsection{Traces for arbitrary finite quotient groups}
+
+Let \(F/K\) be a finite Galois extension of group \(W\) of order \(p^d\). For \(D\le W\) write
+\(F_D=F^D\). Form the invariant measure
+\[
+ q(F/K)=\sum_{D\le W}\mu(D)V_{F_D,F}u_{F_D}\quad\text{on }Y_F .
+\]
+
+Here and below \(u_{F_D}\) is taken from a single compatible family.
+The projection to a realization with abelian subgroup over \(F\) gives
+the M\"obius sum of \eqref{eq:trace}.
+
+\begin{lemma}[Projection]\label{lem:projection}
+Suppose \(d\ge1\). If \(d\ge2\), assume that no completion of \(K\) above
+\(p\) contains \(\mu_p\) and that \(v_p(Nv-1)\ge d\) at every ramified
+tame place of \(F/K\).
+
+On every finite \(W\)-equivariant quotient \(\alpha\) killing \(Y_F[p^d]\), \(q(F/K)\) is a
+full \(W\)-trace. In fact one may replace this kernel requirement by killing
+\begin{equation}\label{eq:kill}
+ H+\{x\in Y_F[p^d]:(w-1)x\in H\text{ for all }w\in W\},
+ \qquad H=Y_F[p^{d-1}].
+\end{equation}
+For \(d=1\) this is just the fixed \(p\)-torsion.
+\end{lemma}
+
+\begin{proof}
+Induct simultaneously for all fields, the trivial group giving a tautological trace. The local
+assumptions are inherited by the shorter subextensions used below, since completions have
+\(p\)-power degree, residue sizes become powers, and ramification in an intermediate step
+requires ramification in the full extension.
+
+\emph{Proper stabilizers.} First work on arbitrary finite \(W\)-stable quotients of
+\(C=Y_F/H\). For every maximal subgroup \(S<W\), \(q(F/K)\) is an \(S\)-trace there. The
+identity needed here is
+\begin{equation}\label{eq:mobius}
+ q(F/K)=q(F/F_S)-
+  \sum_{\substack{L\le W,\ |L|=p\\ L\not\subset S}}
+       V_{F_L,F}\,q(F_L/F_{L C_S(L)}).
+\end{equation}
+Indeed \(S\) is normal of index \(p\). For an elementary subgroup \(D\not\subset S\) of rank
+\(l\), there are \(p^{l-1}\) lines \(L\) of \(D\) outside \(S\). Each contributes with \(D\cap
+S\) and transfer transitivity, giving exactly \(\mu(D)\). Conversely \(L C_S(L)=L\times
+C_S(L)\) so only these elementary subgroups occur.
+
+The stabilizer of \(L\) in \(S\) is \(C_S(L)\) since the automorphism group of the line is
+prime to \(p\). By induction a representative summand is a trace for this stabilizer, as
+transfer sends the required lower torsion into \(H\). One can apply induction on the finite
+image of the composite with the final projection. Summation on its \(S\)-orbit gives an
+\(S\)-trace. The first term is handled by induction as well. This proves divisibility for all
+proper stabilizers without assuming \(W\) cyclic.
+
+\emph{A comparison quotient.} Choose a central line \(C_0\le W\), \(E=F_{C_0}\), and put
+\(B_0=Y_E[p^{d-1}]\). It acts trivially on \(F/E\). This is immediate for \(d=1\). Otherwise
+at a ramified tame prime the lower field contains \(\mu_{p^d}\), so all the indicated roots
+are \(p\)-powers locally. Unramified primes kill units and the \(p\)-adic places contribute no
+roots. For any \(K\subset E'\subset E\) of degree \(p^j\) over \(K\), even if \(E'/K\) is not
+normal,
+\begin{equation}\label{eq:lift}
+ \iota_{E,E'} B_0\ \supseteq\ Y_{E'}[p^j].
+\end{equation}
+At a ramified tame place take a root of order dividing \(p^{d-1}\) in the lower field whose
+power by the local degree is the required root, possible since that degree divides
+\(p^{d-1-j}\).
+
+At an unramified tame place the finite-field norm on the \(p\)-parts is onto, and if the
+residue degree is \(p^a\) it costs at most \(a\) extra digits by \(v_p(q^{p^a}-1)=v_p(q-1)+a\)
+for \(q\equiv1\bmod p\). Use one place above each place. This proves \eqref{eq:lift} by
+\eqref{eq:roots}.
+
+The map \(\beta:Y_F\to Y_E/B_0\) by inclusion kills \(H\). On each sufficiently fine
+\(W/C_0\)-stable finite quotient \(B\) of \(Y_E/B_0\) retaining \(F/E\), the push of
+\(q(F/K)\) is a full \(W\)-trace on the image subgroup in \(B\). To see this let \(X_0\) be
+the Galois group over \(K\) of the corresponding extension with abelian layer \(B\) over
+\(E\).
+
+For every \(J\supseteq B\) its fixed field \(E'\) lies in \(E\). The map \(Y_{E'}\to J^{\ab}\)
+kills \(Y_{E'}[p^j]\) by \eqref{eq:lift}, since \(B_0\) dies. Apply induction to
+\(E'/E'^{\,N_{X_0}(J)/J}\), whose degree divides \(p^j\) and is at most \(p^{d-1}\). This
+gives \eqref{eq:trace} at every \(J\supseteq B\). Thus the finite tuple on \(X_0\) is a
+determinant by \secno{sec:image}.
+
+Apply \emph{necessity} there at \(\Gal(\text{extension}/F)\subseteq B\), an abelian group with
+full quotient \(W\). This is exactly the asserted push by functoriality. Such \(B\)'s are
+cofinal by intersection of the finitely many translates of open kernels.
+
+\emph{Fixed coefficients.} Inside \(C^W\) the map \(\alpha\) is constant on fibres of
+\(\beta\). Indeed a lifted difference \(x\) has all \((w-1)x\in H\) and \(\iota_{F,E}x\in
+B_0\). After transfer back, \(\sum_{w\in C_0}w x\) is killed by \(p^{d-1}\) and differs from
+\(px\) by an element of \(H\). Hence \(p^d x=0\) and \eqref{eq:kill} applies.
+
+For a fixed label of the target of \(\alpha\), separate the compact \(\beta\)-images of the
+fibre and its complement \emph{within \(C^W\)} by one of the finite quotients \(B\). The
+indicator of the first image pulls back to an invariant function integrating to a multiple of
+\(p^d\) against \(q\), since that image consists of fixed points.
+
+Its difference from the true indicator is supported on a clopen set missing \(C^W\). On a
+common finite \(W\)-stable refinement no point of that support is fixed. Indeed separate each
+point from one of its translates and use a finite subcover. Every orbit on the support
+contributes a multiple of \(p^d\) by \eqref{eq:mobius}, the stabilizer divisor times the orbit
+length.
+\end{proof}
+
+\subsection{Application to the finite factor}
+
+We apply \secno{sec:image} to finite quotients of \(P\times\Gamma\) with abelian layer \(A\)
+times the finite cyclotomic quotient. For \(J\supseteq A\), use \(F=M^J\) and the base
+\(M^{N_P(J)}\), with \(W=N_P(J)/J\). Require the local assumptions of the lemma there and that
+\(Y_F\to J^{\ab}\) kill \eqref{eq:kill} for this \(W\) when \(W\ne1\). The cyclotomic
+coordinate of actual torsion vanishes. Section~\ref{sec:arithmetic} now proves
+\eqref{eq:eimc}. In particular \eqref{eq:residue} suffices, because over any intermediate
+field the indicated roots of order dividing \(p^d\) at a ramified tame prime are powers by
+\(|I_v|\) of local roots, and their reciprocity images vanish. The divisibility in
+\eqref{eq:trace} uses the actual stabilizer order.
+
+\subsection{Extraspecial groups at the smaller residue bound}
+
+Let \(P\) be extraspecial of order \(p^{1+2d}\), \(d\ge2\), and assume no local \(\mu_p\)
+above \(p\) and \(v_p(Nv-1)\ge d\) at all ramified tame primes of \(M/K\). Choose an
+elementary abelian maximal abelian subgroup \(A\). In fact the \(p\)-power map \(P/Z\to Z\) is
+linear by the class-two power formula for odd \(p\). A Lagrangian contained in its kernel
+exists by taking one containing the symplectic dual of that functional, and its preimage
+works.
+
+All \(J\supseteq A\) are normal, and \(J>A\) has \(J'=Z\) since an element outside \(A\) pairs
+nontrivially with \(A\). Thus every \(J^{\ab}\), including \(A\), has exponent \(p\). The
+shorter tests kill all the required torsion, since for them \(j=\log_p[P:J]\le d-1\) and local
+roots of order dividing \(p^j\) at ramified places are \(p\)-powers. For the same reason
+\(H=Y_F[p^{d-1}]\) dies at \(F=M^A\).
+
+At the remaining test take \(x\) as in \eqref{eq:kill}, and consider each orbit of places of
+\(F\) over a ramified tame \(v\). If the residue degree in \(F/K\) exceeds one, the local
+field contains \(\mu_{p^{d+1}}\), so even the \(p^d\)-torsion has zero image. Otherwise the
+images of its local components in \(A\) are equivariant on the orbit, since the differences in
+\eqref{eq:kill} lie in \(H\) and each local factor of \(H\) dies.
+
+For a completely split place the sum is \(\sum_{w\in W} w a\) for one \(a\in A\) and
+\(W=P/A\). This is zero since \(w a-a\) is linear in \(w\) with values in the centre, and
+\(p\) is odd. In the remaining case the inertia image in \(W\) has order \(p\) by cyclicity.
+Its intersection upstairs with \(A\) is trivial or the order-\(p\) subgroup of cyclic
+order-\(p^2\) inertia, which is central. The sum therefore consists of \(p^{d-1}\) equal
+central elements and vanishes. Thus the map kills \eqref{eq:kill}, proving the extraspecial
+refinement in \thm{thm:B}\ref{loc:general}. For \(d=1\) the last count would be
+one, as in the example at \(13\).
+
+\section{Cyclic quotients and the metacyclic towers}\label{sec:cyclic}
+
+\subsection{A weighted torsion identity}
+
+The cyclic quotient of \(H_r\) permits a weaker residue hypothesis than \eqref{eq:residue}. In
+a chain \(F_i/K\) of degree \(p^i\) inside a cyclic extension \(F_n/K\), use \(Y_i=Y_{F_i}\),
+a generator \(g\) of the relevant action, and define, functorially on compact abelian
+pro-\(p\) groups with \(g^{p^i}=1\),
+\begin{equation}\label{eq:cyclic}
+ T_0=0,\quad H=T_{i-1}(Y,g^p),\qquad
+ T_i(Y,g)=H+\{x\in Y[p^i]:(g-1)x\in H\}.
+\end{equation}
+These are compact invariant subgroups and \(p^i T_i=0\). They are unchanged on replacing \(g\)
+by its inverse. We use the hypotheses of \secno{sec:main} for this chain, namely no local
+\(\mu_p\) at \(p\) and \(v_p(Nv-1)\ge n-1\) only at tame places ramifying in \(F_n/K\). At
+\(n=1\) neither condition is needed.
+
+For \(k_0\ge0\) we claim that
+\begin{equation}\label{eq:weight}
+ p^{k_0}\sum_{a=0}^{p^i-1}\binom a{k_0}g^a T_i=0.
+\end{equation}
+Induct on \(i\). On \(H\) the assertion also holds with \(\binom{a+1}{k_0+1}\) in the sum.
+Write \(a=pb+r\). In the binomial basis in \(b\) the coefficients are integral by finite
+differences, and the leading coefficient at degree \(k_0+1\) for the latter polynomial is
+\(p^{k_0+1}\). After scaling, each coefficient is therefore divisible by the power required in
+the induction hypothesis.
+
+For \(y=(g-1)x\in H\), \(m=p^i\), expand \(g^a x=x+\sum_{b<a}g^b y\). The sum on \(x\) then
+has coefficient \(\binom m{k_0+1}\) on \(x\) and \(\binom m{k_0+1}-\binom{b+1}{k_0+1}\) on
+\(g^b y\). The first term vanishes after scaling since \(v_p\binom m{k_0+1}\ge i-v_p(k_0+1)\)
+when nonzero. The strengthened assertion on \(H\) kills the rest.
+
+In particular \(\sum u^a g^a T_i=0\) for every \(u\in1+p\mathbb Z_p\) by expansion in \(u-1\).
+Taking \(u=1\) gives \(\iota_{F_i,K}T_i=0\) by transfer back and \eqref{eq:roots}.
+Consequently \(T_j\) acts trivially on all further cyclic steps since the cyclic subgroup over
+\(F_j\) embeds into the full cyclic group.
+
+\subsection{Projection along a cyclic chain}
+
+The projection lemma holds in this cyclic chain with \(T_i\) in place of \eqref{eq:kill} and
+these weaker hypotheses. We detail the changes to the induction. For \(i=1\) use
+\secno{sec:projection}. At length \(i\), \(H\) in \eqref{eq:cyclic} gives the proper trace on
+\(Y_i/H\) by induction over \(F_1\), since the cyclic M\"obius difference is unchanged for the
+unique maximal subgroup when \(i>1\). Set \(N=i-1\), \(E=F_N\), and replace \(B_0\) by
+\[
+ Y_N[p^N]\cap\ker(Y_N\to\Gal(F_i/E)).
+\]
+The comparison map kills \(H\) since its image under inclusion is killed by \(p^N\) and fixes
+\(F_i\). Formula \eqref{eq:lift} for the unrestricted \(Y_N[p^N]\) follows from the same local
+proof using the bound \(N\). Every lift of \(T_j\), \(j\le N\), thereby obtained already fixes
+\(F_i\) by the preceding paragraph. Thus the smaller \(B_0\) still maps onto subgroups
+containing all required \(T_j\). Apply the shorter cyclic induction to the groups above \(B\)
+in \secno{sec:projection}, which form the cyclic chain. The fixed-fibre argument is identical
+with this \(H\), giving \(p^ix=0\) and then \eqref{eq:cyclic}. This proves the refinement,
+including the need to test fixed points \emph{after} division by \(H\).
+
+\subsection{Decomposition groups in the metacyclic case}
+
+Under the hypotheses of \thm{thm:B}\ref{loc:metacyclic}, for \(P=H_r\) take \(A=\langle
+h\rangle\), \(n=r-1\), \(F_i=M^{P_i}\). The groups \(P_i^{\ab}\) have \(h\)-coordinate modulo
+\(p^{i+1}\) and \(s^{p^i}\)-coordinate of order \(p^{n-i}\). The latter vanishes on \(T_i\) by
+inclusion to \(K\).
+
+Unramified places contribute nothing on local roots. At the second type of tame place,
+conjugates of \(s^{p^i b}\) have \(h\)-coordinate divisible by \(p^{i+1}\). At the first type
+\(F_i/K\) splits completely. Its local roots at one chosen place map by a homomorphism
+\(\lambda\) into the \(h\)-coordinate. By equivariance the contribution from the orbit of
+places for a tuple \(x\) is
+\[
+ \lambda\left(\left[\sum_{a<p^i}(1+p)^a g^{-a} x
+                                  \right]_{w_0}\right)=0
+\]
+by \eqref{eq:weight}. Thus every finite cyclotomic level satisfies \eqref{eq:trace}.
+Sections~\ref{sec:arithmetic} and~\ref{sec:split} give \eqref{eq:eimc} for every \(r\), and
+\secno{sec:kernel} gives integral uniqueness. There is no abelian subgroup of index \(p\) for
+\(r\ge3\). Such a subgroup would contain \(h^p\), and either project onto the \(s\)-axis and
+act nontrivially on \(h^p\), or equal \(\langle h,s^p\rangle\), also nonabelian.
+
+\section{A trace recursion for abelian quotients of arbitrary rank}\label{sec:rank}
+
+We now replace the residue hypothesis by a condition on the action.
+There are two differences from the cyclic argument. We must sum over
+every complementary line, and a newly fixed label can have only free lifts.
+The recursion treats this last case by orbit size. It compares two lifts by
+norm only when each has a nontrivial stabilizer.
+
+\subsection{Torsion subgroups for the recursion}
+
+Let \(F/K\) be a finite abelian \(p\)-extension with group \(W\) of
+order \(p^n\). Throughout this section the measure \(q(F/K)\) is the one in
+\secno{sec:projection}. Write \(i=\iota_{F,K}\), and let a line mean a
+subgroup of order \(p\).
+
+Let \(b_n=n(n+1)/2\). Set \(T(F/K)=0\) for \(n=0\). For \(n>0\) define \(T(F/K)\) inside
+\begin{equation}\label{eq:bounded}
+ Y_F[p^{b_n}]\cap\ker \iota_{F,K}
+\end{equation}
+as the sum of the subgroups cut out separately by
+\begin{equation}\label{eq:lines}
+ \begin{array}{ll}
+ (s-1)x=0 & S=\langle s\rangle\text{ a line},\\
+ (s-1)(t-1)x=0 & S=\langle s\rangle,\ T'=\langle t\rangle
+                                    \text{ distinct lines in }W .
+ \end{array}
+\end{equation}
+We use distinct lines in the second condition also when \(p=3\). These are compact invariant
+subgroups. At the current stage use the smaller subgroup
+\begin{equation}\label{eq:lower}
+ H=\sum_{V\text{ maximal in }W}T(F/F^V)
+       +\sum_{L\text{ a line in }W} V_{F^L,F} T(F^L/K).
+\end{equation}
+Then \(H\subseteq T(F/K)\) and \(p^{b_{n-1}}H=0\). In the first sum use transitivity of
+inclusion and the same lines. In the second the image is \(L\)-fixed and inclusion to \(K\) is
+\(p\) times the lower inclusion. No surjectivity of local norms on torsion is needed.
+
+\begin{theorem}[Abelian projection]\label{thm:rank}
+If a finite \(W\)-equivariant quotient \(\alpha:Y_F\to A_0\) kills \(T(F/K)\), then
+\begin{equation}\label{eq:rank}
+ \alpha q(F/K)\in\tr_W\mathbb Z_p[A_0].
+\end{equation}
+\end{theorem}
+The exponent \(b_n\) in \eqref{eq:bounded} is an upper bound. It records the increase needed
+in the comparison of two lifts.
+
+\subsection{Comparison of nonfree lifts}\label{sec:compare}
+
+\begin{proof}[Proof of \thm{thm:rank}]
+Induct on \(n\) over all intermediate bases, the case \(n=0\) being immediate. Write \(q=q(F/K)\), \(C=Y_F/H\). For every
+maximal \(V<W\) the push of \(q\) to \emph{each} finite \(W\)-stable quotient of \(C\) is a
+\(V\)-trace. Indeed the part \(U\le V\) is \(q(F/F^V)\), covered by induction. The remaining
+sum is
+\begin{equation}\label{eq:complements}
+ -\sum_{L\not\subset V,\ |L|=p} V_{F^L,F} q(F^L/K).
+\end{equation}
+For each such \(L\), identify \(V\simeq W/L\). An elementary subgroup \(U\) outside \(V\) has
+\(|U\cap V|\) complementary lines in \(U\), and \(\mu(U)=-|U\cap V|\mu(U\cap V)\).
+
+Subgroups containing \(L\) are \(L\times I\) for \(I\le V\). These facts and transitivity of
+transfer give \eqref{eq:complements}. The composed map out of each lower group kills its
+required \(T\) by \eqref{eq:lower}. Apply induction to its image, then include the image. In
+particular each proper stabilizer has its full divisor, since every proper subgroup is in a
+maximal one.
+
+There is also a full trace after pushforward by \(i=\iota_{F,K}\), which factors through
+\(C\). Given a finite quotient of \(Y_K\), refine it to one retaining the abelian field \(F\). On
+this finite abelian group the family is realized by the top abelian unit. Necessity in
+\eqref{eq:trace} at its subgroup over \(F\) gives divisibility by \(|W|\) on the whole image,
+since conjugation is trivial. Coset transfer commutes with the quotient retaining \(F\).
+Coarsening sums these divisible coefficients.
+
+The remaining comparison must be made on a particular closed subset. Put
+\[
+ L_*=\{y\in Y_F:\ y+H\in C^W,\quad \operatorname{Stab}_W(y)\ne1\}.
+\]
+On \(L_*\) the map \(\alpha\) is constant on fibres of \(i\). Indeed for two such points with
+equal \(i\)-image put \(x=y-y'\). All \((w-1)x\) belong to \(H\), and \(\sum_w wx=0\), hence
+\(p^nx\in H\). Thus \(p^{n+b_{n-1}}x=p^{b_n}x=0\), as required in \eqref{eq:bounded}. Choose one line in each
+actual stabilizer. For the same line \(x\) is fixed, and for different lines the commuting
+differences have product zero on \(x\). Thus \eqref{eq:lines} kills precisely the ambiguity
+needed here, possibly along with other elements. Using every fixed point of \(C\) without
+considering its lifts would miss this argument.
+
+Fix \(a\in A_0^W\). The two compact \(i\)-images of the parts of \(L_*\) with \(\alpha=a\) and
+\(\alpha\ne a\) are disjoint. Separate them by a clopen indicator on a finite quotient of
+\(Y_K\). Its pullback integrates against \(q\) to a multiple of \(|W|\). Subtract it from the
+indicator of \(\alpha=a\). The difference \(f\) is invariant, factors through \(C\), and
+vanishes on \(L_*\). The part of its clopen support in \(C\) meeting \(C^W\) has \emph{only
+free lifts} to \(Y_F\).
+
+More precisely the image of the nonfree locus upstairs is closed, disjoint from
+\(\operatorname{supp}(f)\cap C^W\). Choose an invariant clopen neighbourhood of that
+intersection missing the image. On its preimage, the support is free and can be tested on a
+finite quotient where it stays free. For this last assertion separate each point from all its
+nonidentity translates, then use compactness and common refinement. Invariance gives a
+multiple of \(|W|\) there.
+
+The rest of the support downstairs is disjoint from \(C^W\). By the same compactness argument
+a finite stable quotient of \(C\) keeps all its stabilizers proper. The \(V\)-traces give the
+stabilizer divisors there, and orbit size supplies the complementary factor. This proves the
+fixed coefficient test. The proper coefficient tests on \(A_0\) follow from the same
+\(V\)-traces.
+\end{proof}
+
+For a finite \(P\) with abelian normal \(A\) and abelian quotient \(P/A\), every \(J\ge A\) is
+normal. It therefore suffices that for each such \(J\),
+\begin{equation}\label{eq:layers}
+ Y_{M^J}\to J^{\ab}\quad\text{kill }T(M^J/K).
+\end{equation}
+The projection of \(q\) is \eqref{eq:trace}. Applying the finite image theorem at cofinally
+many levels and using \secno{sec:return} gives EIMC existence. We need only sufficiency when
+\(n>1\).
+
+\subsection{A calculation on local roots independent of the rank}
+
+Assume the split action and the place hypotheses of \thm{thm:B}\ref{loc:rank}. We verify
+\eqref{eq:layers} for every layer. For \(J=A\rtimes U\),
+\[
+ J^{\ab}=A_U\times U,\qquad A_U=A/\langle(u-1)A:u\in U\rangle ,
+\]
+and \(W/U\) acts on \(A_U\). The \(U\)-coordinate is detected in \(P^{\ab}\) and dies by
+\eqref{eq:bounded}. A cyclotomic direct factor also dies on actual torsion.
+
+For a place where inertia lies in a conjugate of \(W\), its intersection with \(J\) maps
+trivially to \(A_U\), since the conjugation correction for \(u\in U\) lies in \((u-1)A\).
+Unramified places contribute no inertia. These arguments include \(p\)-places.
+
+If decomposition in the finite factor lies in \(A\), the place splits completely in \(M^J/K\).
+Write \(W_0=W/U\). On the orbit the roots form an array \(x_w\) in one cyclic group \(C_0\)
+with \(\sum_w x_w=0\) by \eqref{eq:bounded} and \eqref{eq:roots}. Its contribution is
+\[
+ \sum_{w\in W_0}w\lambda(x_w)
+\]
+for one homomorphism \(\lambda:C_0\to A_U\), by equivariance, indexing places by translates.
+
+For any line \(S=\langle s\rangle\), the operator \(N_S=\sum_{i=0}^{p-1}s^i\) acts as \(p\),
+and \(p(w-1)=0\) on \(A_U\) for all \(w\). Indeed write \(s=1+D\). From \(s^p=1\),
+\(D^{p-1}=0\), one gets \(pD\) times an invertible polynomial in \(D\) equal to zero. Now
+expand \(N_S=\sum_{j=0}^{p-1}\binom p{j+1}D^j\).
+
+On a coset \(wS\), \(wN_S=wp=p\). Thus an array constant along cosets of one line contributes
+exactly \(\lambda(\sum x_w)\), even when the sum is nonzero. For the second condition of
+\eqref{eq:lines}, on each \(S\times T'\)-coset the array satisfies
+\[
+ x_{i,j}=x_{i,0}+x_{0,j}-x_{0,0}
+\]
+by telescoping. This is a sum of two arrays each constant along one line. No division by \(p\)
+or separate zero-sum condition on the summands is needed. The total contribution is zero. This
+proves \eqref{eq:layers}, uniformly in the rank and in root orders. Finite cyclotomic
+quotients used below simply add their central factor to \(A\) and to each \(J\). The quotient
+\(W_0\) is unchanged.
+
+This proves \thm{thm:B}\ref{loc:rank} by \thm{thm:rank} and
+\secno{sec:return}. The exponent \(p-1\) in the action hypothesis enters
+the line norm calculation. On a Jordan block of length \(p\) in
+characteristic \(p\), the action \(s=1+D\) still has order \(p\) but
+\(N_S=D^{p-1}\ne0\).
+
+\subsection{Direct and central products at full inertia}\label{sec:products}
+
+For every \(r\ge2\) take
+\begin{equation}\label{eq:product}
+ P=\prod_{\nu=1}^r
+   \langle h_\nu,s_\nu\mid h_\nu^{p^2}=s_\nu^p=1,\
+            s_\nu h_\nu s_\nu^{-1}=h_\nu^{1+p}\rangle .
+\end{equation}
+With \(A=\prod_\nu\langle h_\nu\rangle\) and \(W=\prod_\nu\langle s_\nu\rangle\) we have
+\(I_W^2 A=0\). The abelianization has generator rank \(2r\), excluding metacyclicity. In each
+factor the alternating commutator pairing modulo its centre is nondegenerate in dimension two.
+An abelian subgroup projects into an abelian subgroup of order at most \(p^2\) in each factor,
+so its index is at least \(p^r\), attained by \(A\).
+
+In fact an abelian normal layer with \emph{cyclic} quotient would contain the derived group
+and have index at most \(p\) since the abelianization has exponent \(p\). Taking the direct
+product with \(\Gamma\) cannot remove this obstruction, by intersecting with \(P\). Also
+\(1,h_\nu^p\) are unequal central powers with the same abelianization. At full
+\(h_\nu\)-inertia choose \(v_p(Nv-1)=2\), at full \(s_\nu\)-inertia choose 1. Thus at full
+\(s_\nu\)-inertia we have \(v_p(Nv-1)=1<d=r\). At either kind of place \eqref{eq:residue}
+fails for every positive index exponent.
+
+The centre and derived group are both \(C_p^r\), so the product is
+non-extraspecial for \(r\ge2\). The integral correction is unique by
+\thm{thm:A}. In particular, the existence theorem for this family goes
+beyond the cyclic quotient and extraspecial cases even at the smallest
+possible residue valuations for the specified totally ramified cyclic
+decomposition groups.
+
+\emph{Central products.} The same conclusion holds for the central product obtained from
+\eqref{eq:product} by identifying all \(h_\nu^p=z\). Its order is \(p^{1+2r}\), its centre and
+derived subgroup are \(\langle z\rangle\), and its exponent is \(p^2\). Indeed modulo \(z\)
+the \(h_\nu,s_\nu\) give a basis and the commutators pair exactly the corresponding
+coordinates, a nondegenerate alternating form. The \(h\)-layer becomes \(C_{p^2}\times
+C_p^{r-1}\) with complement \(W\), still satisfying \(I_W^2 A=0\). An isotropic subspace has
+dimension at most \(r\) by the orthogonal complement dimension formula, so the minimum abelian
+index is again \(p^r\). The place conditions of \thm{thm:B}\ref{loc:rank} descend to this
+quotient. The construction in \secno{sec:fields} realizes the direct products at full inertia
+and thus also provides these central quotients.
+
+\section{Exact integral conditions at the centre}\label{sec:exact}
+
+\subsection{The pair at order \texorpdfstring{\(p^3\)}{p cubed}}
+
+At \(r=2\) write \(U=\langle h\rangle\), \(z=h^p\), \(W=\langle s\rangle\), \(\zeta=\zeta_p\).
+\begin{proposition}\label{prop:pair}
+An arbitrary pair \(u_0\in R[P^{\ab}]^\times,\ u_1\in R[U]^\times\) comes from a \emph{unique}
+integral class exactly under the following three conditions.
+
+\begin{enumerate}
+\item \(u_1\) is invariant under \(W\).
+\item On projection to \(U/\langle z\rangle\), its value is the abelian determinant norm of
+\(u_0\) to that subgroup of \(P^{\ab}\). In characters this means the product of the \(p\)
+linear extensions.
+\item \(u_1-Vu_0\in\tr_W R[U]\), where \(V\) sends \(h,s,X\) to \(z,1,X^p\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Necessity follows by coset multiplication and \secno{sec:image} at finite cyclotomic levels.
+For sufficiency the first two conditions define a consistent multiplicative character tuple on
+each such level. Use the linear characters of \(P\) and the representations induced from
+primitive weights of \(U\) as in \secno{sec:split}, with matching
+cyclotomic characters. The third is precisely \eqref{eq:trace}. Lift
+realizing units from finite levels and apply compactness and \secno{sec:kernel}. In the
+arithmetic case of \secno{sec:arithmetic} the first two conditions already hold, by
+conjugation and induction. Existence of the integral correction is equivalent to
+\eqref{eq:eimc} by exactness.
+\end{proof}
+
+\subsection{The extraspecial divisor}
+
+Let \(P\) be extraspecial of order \(p^{1+2d}\), with centre \(Z=\langle z\rangle\), and fix a
+maximal abelian \(A\). For a character tuple with integral abelian evaluations, divide out the
+determinant of an integral lift of the top abelian unit. On any \(J\) with \(A\subsetneq J\)
+the residual induced linear evaluations are 1. In fact \(J'=Z=\langle z\rangle\) by maximal
+isotropy, so they factor through \(P/Z\) after induction.
+
+On \(A\) the residual unit has the form \(w\in R[Z]^\times\) of augmentation 1. For a fixed
+nontrivial central weight all extensions to \(A\) induce the same irreducible, and for the
+trivial weight the evaluations are 1. Fourier inversion or separation under multiplication of
+characters by the dual of \(A/Z\) gives the support assertion. Writing \(\zeta=\zeta_p\), we
+obtain the exact test from \eqref{eq:trace} and \secno{sec:kernel},
+\begin{equation}\label{eq:extra}
+ w-1\in p^d R[Z]\quad\Longleftrightarrow\quad
+           w(\zeta)-1\in p^d(\zeta-1)R[\zeta].
+\end{equation}
+Indeed all strict terms at \(A\) have residual value 1 and sum with the identity term to zero
+on the constant tuple. All labels of \(Z\) are fixed. Evaluation at \(\zeta\) identifies the
+augmentation ideal of \(R[Z]\) with \((\zeta-1)R[\zeta]\). The kernel on the whole ring is the
+span of the group sum, whose nonzero multiples have nonzero augmentation. Equivalently the
+relative primitive determinant image is exactly \(1+p^d(\zeta-1)R[\zeta]\), since every such
+value lifts to an augmentation-one \(w\) and defines the consistent nonlinear entries. At
+\(d\ge2\), \(w=1+p^{d-1}(z-1)\) passes reduction modulo \(p^{d-1}\) and fails
+\eqref{eq:extra}. This distinction survives integral injectivity.
+
+\subsection{Local roots and full decomposition at 13}\label{sec:local}
+
+Return to \(P=H_2\), \(U=\langle h\rangle\), \(W=P/U\) and \(z=h^p\). For \(F=M^U\),
+\(Y_F[p]^W=V_{K,F}Y_K[p]\) by \eqref{eq:roots}, since invariant local tuples descend on each
+orbit. Its image in \(U\) is the transfer of the image downstairs, which sends \(h,s\) to
+\(z,1\). The cyclotomic coordinate is torsion-free. Lemma~\ref{lem:projection} with \(d=1\)
+now proves \thm{thm:B}\ref{loc:cubic}.
+
+At a tame prime with proper decomposition group, that group is abelian. A local root of order
+\(p\) maps to an element of order dividing \(p\) there. Such an element in \(H_2\) has zero
+\(h\)-coordinate modulo \(p\), since \((h^a s^b)^p=h^{pa}\). At a full tame prime inertia must
+have order \(p^2\), since the quotient is cyclic and \(P^{\ab}\) has exponent \(p\). Frobenius
+acts nontrivially, forcing \(v_p(Nv-1)=1\). Inertia has nonzero \(h\)-coordinate in
+\(P^{\ab}\), hit by the local roots because the residue units have \(p\)-part of order \(p\).
+This proves the tame equivalence.
+
+In particular at 13 the unramified cubic \(E/\mathbb Q_{13}\) contains \(\mu_9\) since 13 has
+order 3 modulo 9. Adjoin \(13^{1/9}\) to \(E\). Eisenstein gives ramification index 9.
+Frobenius extends fixing the radical, has order 3 and acts on inertia by \(13\equiv4\bmod9\).
+The finite decomposition group has order \emph{27}, with inertia \(\langle h\rangle\) of order
+\emph{9}. Ramification is tame. Here inertia lies in \(U\) while the full decomposition group
+does not. Thus replacing the decomposition requirement in \thm{thm:B}\ref{loc:metacyclic} by
+one on inertia would admit this case.
+
+\subsection{A formal family that fails the trace condition}\label{sec:formal}
+
+The local condition for \(H_2\) is sharp as a guarantee for all compatible families. When a
+class in \(Y_K[p]\) hits the \(h\)-coordinate nontrivially, lift it to \(g\) in the maximal
+pro-\(p\) group. On each finite quotient \(B\) take the rational unit
+\[
+ e+(1-e)g,\qquad e=|B'|^{-1}\sum_{v\in B'}v .
+\]
+These are compatible by projection. Linears have value 1 and nonlinear irreducibles take
+\(\det(g)\). In the induction of a linear character of a proper \(J<B\), any linear
+constituents form a coset of the dual of \(B/(B'J)\) and occur once. The size is divisible by
+\(p\), since \(J\) lies in a maximal subgroup. Their product on \(g\) is 1 by inverse pairing
+and the order bound in the abelianization.
+
+Hence proper abelian data are those of the group unit \(g\). At \(H_2\) the pair is \(1,z^b\)
+for some \(b\ne0\bmod p\). It fails the trace condition. At \(p=3\) the discrepancy has
+\((\zeta-1)\)-order 1. We have constructed formal character data. They give no arithmetic
+counterexample to \eqref{eq:eimc}. The next section isolates the obstruction for the actual
+arithmetic ratio.
+
+\section{The intermediate-field unit and the order-27 criterion}\label{sec:intrinsic}
+
+\subsection{Reduction at fixed labels}\label{sec:brauer}
+
+Fix a cyclic \(F/K\) of degree \(p\), with group \(W\), and choose an arithmetic family as in
+\secno{sec:arithmetic}. For an invariant measure modulo \(p\), let \(\beta\) be its
+restriction to fixed \emph{labels}, in the sense of the Brauer homomorphism. On a finite
+quotient keep the coefficients at fixed labels and discard other orbits. This commutes with
+passing to smaller quotients since a nonfixed orbit falling onto a fixed point contributes
+zero. Equivalently extend a locally constant test on the compact fixed set to an invariant
+locally constant test on the whole space (separate compact level sets in a finite quotient and
+take invariant pieces). Two extensions differ on a free clopen support, hence integrate
+equally modulo \(p\).
+
+Convolution respects this operation, since nonfixed pairs above a fixed label occur in
+\(p\)-orbits. This description also proves compatibility with equivariant pushforward when new
+labels become fixed. Use the homeomorphism \(V_{K,F}:Y_K\simeq Y_F^W\) of
+\eqref{eq:invariants} to put
+\begin{equation}\label{eq:intrinsic}
+ D_{F/K}=(V_{K,F})^{-1}_*\beta(\bar u_F)\ \bar u_K^{-1}
+                         \in \mathbb F_p[[Y_K]]^\times .
+\end{equation}
+The inverse here is on the fixed subgroup. We prove three properties that give the first
+assertion of Theorem~\ref{thm:D}.
+
+\subsection{Independence and the tower criterion}
+
+\emph{Independence.} The unit is independent of the characteristic preimages, of the finite
+Euler set and of the simultaneous arithmetic family of \secno{sec:arithmetic}. Indeed on any
+prescribed finite equivariant quotient of \(Y_F\) use a finite Galois cover over \(K\)
+retaining \(F\), obtained by intersecting finitely many conjugate kernels. Two admissible
+tuples differ there by a determinant. The index-\(p\) necessity of \eqref{eq:trace} says
+exactly \(\beta(\bar u_F)=V_{K,F}(\bar u_K)\) for the pair of units of that determinant on these labels. These
+finite identities give equality in \eqref{eq:intrinsic} by restriction to the compact fixed
+subgroup, where induced finite quotients separate points. The Euler identity was proved in \secno{sec:euler}.
+
+\emph{Multiplication on labels.} Pushforward by multiplication by \(p\) on labels sends
+\(D_{F/K}\) to 1. Indeed \(i=\iota_{F,K}\) kills nonfixed orbit sums modulo \(p\), and pushes
+\(q(F/K)\) to zero modulo \(p\) by \secno{sec:compare}. Use \(iV_{K,F}=[p]\) in
+\eqref{eq:intrinsic}. Equivalently \(D_{F/K}\) projects to 1 on \(Y_K/Y_K[p]\), since this
+compact quotient embeds as \(pY_K\). This need not mean that the unit is a single label or is
+supported entirely in the kernel.
+
+\emph{The tower criterion.} For any admissible pro-\(p\) tower with abelian open subgroup
+\(J\) of index \(p\) fixing \(F\), EIMC existence is equivalent to the pushforward of
+\eqref{eq:intrinsic} by
+\[
+ Y_K\xrightarrow{V_{K,F}}Y_F\longrightarrow J
+\]
+being 1. At finite levels retaining \(F\), the image criterion needs only the proper test at
+\(J\), since its quotient is of order \(p\). The test is exactly equality of the fixed coefficients modulo \(p\).
+Indeed, \(\beta\) commutes with projection, and the transferred unit is
+supported on fixed labels. Thus the equality is
+\(\beta(\bar u_F)=V_{K,F}(\bar u_K)\) after pushforward to the subgroup
+in the finite quotient. Dividing by the transferred unit gives the claimed
+condition on \(D_{F/K}\). Use \secno{sec:return} and compactness for sufficiency.
+For necessity a solution makes the original ratio an integral determinant by exactness, and
+one may take the family extending this tower by \secno{sec:family}.
+
+Thus \eqref{eq:intrinsic} is a single criterion for all such target towers over the same
+cyclic field. It uses both characteristic data and analytic data. A torsion congruence for
+unnormalized pseudomeasures alone does not justify division in \eqref{eq:intrinsic}.
+
+\subsection{The paired criterion and its variation law}\label{sec:moments}
+
+Take \(p=3\), \(G=(C_9(h)\rtimes_4 C_3(s))\times\Gamma\) with the independent cyclotomic
+factor. Put \(z=h^3,\ J=\langle h\rangle\times\Gamma\), \(F=\mathcal L^J\), let
+\(\alpha:Y_K\to\mathbb F_3\) be the \(h\)-coordinate on the abelianization and
+\(\gamma:Y_K\to\Gamma\) the cyclotomic projection. Coset transfer sends \(h,s,\gamma_0\) to
+\(z,1,\gamma_0^3\) for \(\gamma_0\in\Gamma\). In \(k_0=\mathbb F_3[[\Gamma^3]]\) set
+\begin{equation}\label{eq:moments}
+ \begin{gathered} m_j(\alpha)=\int_{Y_K}\alpha(y)^j[\gamma(y)^3]\,\mathrm dD_{F/K}(y),
+ \\ L(\alpha)=m_1(\alpha),\quad
+ Q_2(\alpha)=\tfrac12\big(m_2(\alpha)-m_1(\alpha)^2\big). \end{gathered}
+\end{equation}
+These are finite coefficient sums at each cyclotomic level. The identity under multiplication
+by \(3\) gives \(m_0=1\), using the convention that the zeroth integrand has scalar factor 1.
+The pushed unit is \(\int z^{\alpha(y)}[\gamma(y)^3]\,\mathrm dD_{F/K}(y)\).
+The substitution \(z=1+t+t^2/2\) identifies \(k_0[C_3]\) with \(k_0[t]/(t^3)\). The pushed unit
+becomes \(1+m_1 t+m_2t^2/2\). Applying \(\log(1+u)=u-u^2/2\) in the
+nilpotent ideal \((t)\) gives \(L t+Q_2 t^2\), and hence
+\begin{equation}\label{eq:pair}
+   \eqref{eq:eimc}\quad\Longleftrightarrow\quad
+   \bigl(L(\alpha),Q_2(\alpha)\bigr)=(0,0).
+\end{equation}
+
+In particular the truth of the EIMC is identical for all central lifts with the same \(F,\alpha,\gamma\).
+
+On the space of continuous characters \(Y_K\to\F_3\), \(L\) is
+linear and \(Q_2\) is quadratic over \(\mathbb F_3\). Both vanish on the subspace \(B_0\) of
+characters killing \(Y_K[3]\) because both such characters and \(\gamma\) factor through
+\(Y_K/Y_K[3]\), on which \eqref{eq:intrinsic} projects to \(1\). Expanding the square in
+\eqref{eq:moments} gives, for \(b\in B_0\),
+\begin{equation}\label{eq:variation}
+ \begin{aligned}
+ L(\alpha+b)&=L(\alpha),\\
+ Q_2(\alpha+b)&=Q_2(\alpha)+
+      \int_{Y_K}\alpha(y)b(y)[\gamma(y)^3]\,\mathrm dD_{F/K}(y).
+ \end{aligned}
+\end{equation}
+Thus among realizable twists in an affine translate of \(B_0\) the second obstruction is
+affine linear, with the displayed linear part. This does not assert realizability of arbitrary
+twists. The nonlinear square term in \eqref{eq:moments} cannot be discarded in the
+transformation law on unrestricted characters.
+
+This proves \thm{thm:D}. For the formal family of
+\secno{sec:formal} with \(\alpha(a)=1\), \(a\in Y_K[3]\), the same
+fixed-label construction gives the single label \([a]\) and \(L=1\).
+This calculation uses formal data only.
+
+\subsection{The equivalent primitive character congruence}\label{sec:digit}
+
+Keep \(p=3\) and write \(\zeta=\zeta_3\), \(\lambda=\zeta-1\).
+Set \(R_\theta(X)=j_\theta(f)\) and
+\(\chi_{ij}(h)=\zeta^i,\ \chi_{ij}(s)=\zeta^j\) for \(0\le i,j\le2\).
+Let \(\rho\) be induced from the character of \(\langle h\rangle\)
+sending \(h\) to a primitive ninth root cubing to \(\zeta\). These
+characters are trivial on \(\Gamma\) before twisting. For the pair
+\(u_0,u_1\) of Proposition~\ref{prop:pair} attached to \(f\), form
+\[
+ B(z)=\sum_{l=0}^2 [h^{3l}](u_1-Vu_0)\,z^l\in R[C_3].
+\]
+Nonfixed orbit sums vanish at the primitive root. Evaluation at 1 of the fixed part of \(u_1\)
+is obtained by averaging at \(h=\zeta^i\), hence
+\begin{equation}\label{eq:digit}
+ \begin{split}
+ B(\zeta)-B(1)
+ &=R_\rho(X)-\tfrac13\sum_i\prod_j R_{\chi_{ij}}(X)\\
+ &\quad-R_{\chi_{10}}(X^3)+R_{\chi_{00}}(X^3).
+ \end{split}
+\end{equation}
+Here \(B(1)\in3R\). Indeed modulo 3 the fixed part at 1 is the full augmentation in \(h\), and
+by the second pair condition the latter is the cyclic determinant norm on the \(s\)-coordinate
+with \(h=1\). Modulo 3 it equals the cube of the augmentation since the regular \(C_3\)
+algebra has its augmentation flag. This is the augmentation of \(Vu_0\) modulo 3, including
+\(X\mapsto X^3\). Evaluation at \(\zeta\) identifies the augmentation ideal of \(R[C_3]\)
+bijectively with \((\zeta-1)R[\zeta]\). The kernel on the whole ring is the group sum times
+\(R\), of augmentation \(3R\) with no nonzero element of augmentation zero. Thus membership
+of the right hand side of \eqref{eq:digit} in
+\[
+ 3(\zeta-1)R[\zeta]=\lambda^3R[\zeta]
+\]
+is equivalent to every coefficient of \(B\) being divisible by 3. The nonfixed orbits have
+trivial stabilizer. Thus the primitive congruence is equivalent to the trace condition of
+Proposition~\ref{prop:pair} and hence to \eqref{eq:pair}. All evaluations here are on integral
+ratios. If the right hand side of \eqref{eq:digit} is multiplied by \(3D_*\) to clear
+denominators the required Gauss valuation becomes \(v_3(D_*)+1+3/2\).
+
+Both orders below three can actually occur in a formal trace difference.
+The augmentation-zero terms \(z-1\) and \((z-1)^2\) have orders one and
+two at \(\zeta\). In the second case the linear term vanishes. This explains
+why the second moment cannot be discarded.
+
+\section{Independent cyclic base change and realizations}\label{sec:base}
+
+\subsection{Precision gained by a determinant norm}\label{sec:norm}
+
+Assume the hypotheses of Theorem~\ref{thm:C} and put \(B=\Gal(K/K_0)\). Work first over
+\(K_0\) on the tower with group \(P\times B\times\Gamma\), taking the ratio of
+\secno{sec:arithmetic}. Enlarge the set of places to contain all required ones and use all
+places above them under restriction. Correct the characteristic preimage by an integral lift
+of the top abelian ratio, so the new ratio is 1 there. This uses just the abelian theorem and
+the local lifting of units.
+
+First suppose \(P'\subseteq A\). For \(A\le J\le P\) the ratio at \((J\times
+B\times\Gamma)^{\ab}\) is a unit \(v_J\in R[J^{\ab}\times B]\). It becomes 1 upon quotienting
+by \(D_J=P'/J'\). Indeed a linear character after this quotient induces through the abelian
+quotient \(P^{\ab}\times B\) on the finite part. Test the resulting identity on all finite
+characters, retaining the cyclotomic variable. Thus \(v_J-1\) lies in the ideal generated by
+\(d_0-1\) for \(d_0\in D_J\).
+
+Restriction over \(K\) has abelian ratio \(N_B v_J\) on \(J^{\ab}\times\Gamma\), the
+determinant norm forgetting \(B\), by transitivity of induction (or restriction of scalars).
+At an index-\(p\) step between abelian group rings the norm reduces modulo \(p\) to the
+\(p\)-th power, read in the lower ring. This follows by cyclic permutation of the choices in
+the determinant expansion, leaving the constant choices with positive sign.
+
+After \(e=\log_p\exp(P')\) steps the Frobenius kills all \(d_0-1\), hence the norm is 1 modulo
+\(p\). Each further step takes \(1+p^l a\) with \(l\ge1\) to 1 modulo \(p^{l+1}\), since the
+linear term is \(p^l\) times a trace divisible by \(p\), and the remaining terms contain
+\(p^{2l}\). Thus under the first bound in \eqref{eq:base} all the restricted units are 1
+modulo \(p^d\). In \eqref{eq:trace} the constant tuple cancels for nontrivial \(W\) and every
+stabilizer order divides \(p^d\). Apply \eqref{eq:trace} on all finite cyclotomic quotients,
+lift by compactness, and conclude \eqref{eq:eimc}. This proof applies to all the metacyclic
+and extraspecial groups under discussion.
+
+\subsection{Successive central quotients}
+
+For arbitrary \(P\) there is the sufficient bound \(m\ge d\log_p|P'|\). Here is a formulation
+that does not split a cyclic extension into independent factors.
+
+At the start take a multiplicative determinant tuple with cyclotomic twists on \(P\times
+B\times\Gamma\) whose induced linear evaluations on all subgroups times \(\Gamma\) are
+realized by integral abelian units. Restrict from \(B\) to any subgroup by successive
+index-\(p\) steps. The assertion is integral realization after at least \(d\log_p |P'|\)
+steps, \emph{with any unused subgroup of \(B\) still present}. The hypotheses pass to central
+quotients by inflation and to restriction by transitivity.
+
+Induct on \(|P'|\), starting with the top unit for abelian \(P\). Enlarge \(A\) to a maximal
+abelian normal subgroup, which contains a central subgroup \(C=\langle c\rangle\subset P'\) of
+order \(p\) by \secno{sec:image}. Retain \(d\) as upper bound on the index exponent. The first
+\(m'-d\) of any permitted \(m'\) steps give a realizing unit modulo \(C\) by induction,
+because the derived order has dropped by \(p\). Lift that unit and divide it out. For every
+\(J\supseteq A\) the new \(v_J\) is now 1 modulo \(c-1\), \(c\) generating \(C\), since these
+projected induced characters are inflated.
+
+The last \(d\) norms suffice by the preceding calculation with \(e=1\). Equation
+\eqref{eq:trace} applies with the unused cyclic factor inside the abelian layer. This
+completes the induction.
+
+Changing to any allowed \(\Sigma\) uses the invertible Euler elements of
+\secno{sec:arithmetic} in either direction. In particular no invariance of a chosen
+characteristic preimage under base change was assumed. For \(H_2\) a single cyclic
+degree-\(p\) base change suffices. For extraspecial groups the bound is \(d\). This proves
+Theorem~\ref{thm:C}. The gain in precision takes place under restriction. Descent to \(K_0\)
+by dividing by the degree does not follow.
+
+\subsection{Realizing the local conditions}\label{sec:fields}
+
+We give four local prescriptions, allowing the base field to vary.
+\begin{itemize}
+
+\item For \(H_r\), use rational primes \(\ell_h,\ell_s\ne p\) with \(v_p(\ell_h-1)=r,\
+v_p(\ell_s-1)=r-1\), respectively, by Dirichlet. Prescribe cyclic totally ramified groups
+\(\langle h\rangle,\langle s\rangle\) there, using roots of the uniformizer and the available
+roots of unity. This attains the first inertia order without a surplus of residue digits.
+\item For the products in \secno{sec:products}, choose distinct
+primes \(\ell_{h_\nu},\ell_{s_\nu}\) with valuations
+\(v_p(\ell_{h_\nu}-1)=2\), \(v_p(\ell_{s_\nu}-1)=1\).
+Prescribe totally ramified cyclic decomposition groups generated by
+\(h_\nu\) and \(s_\nu\), respectively. These primes exist by Dirichlet's
+theorem and the local fields are obtained by taking a root of a uniformizer.
+\item For an extraspecial group, take generators, choose distinct tame primes with
+\(v_p(\ell-1)\ge d+\log_p\operatorname{ord}(g)\) for the corresponding generators \(g\), and
+prescribe the same kind of totally ramified cyclic extensions. Alternatively use a finite
+extension unramified at all finite places in the construction below. This gives
+\eqref{eq:residue} also for other finite groups.
+\item For \(H_2\) at \(p=3\), instead prescribe the entire local field of \secno{sec:local} at
+13, prior to a disjoint cyclic cubic base change.
+\end{itemize}
+
+For the nontrivial groups under consideration let \(a=|P|\) and embed \(P\) regularly in
+\(S_a\). At each prescribed prime take a product of distinct degree-\(|D|\) minimal
+polynomials of primitive elements of the prescribed local Galois field of group \(D\), giving
+degree \(a\). The local permutation representation is a disjoint union of regular orbits and
+can be conjugated to the desired subgroup of \(P\). At \(p\) and infinity take distinct split
+roots. At three further large rational primes impose squarefree types
+\((a),(a-1,1),(2,1,\ldots,1)\).
+
+Weak approximation, Hensel's lemma and Krasner stability yield a monic rational polynomial
+with this local data. Its splitting group is transitive, doubly transitive by the long cycle
+fixing one point, and contains a transposition, hence is \(S_a\). Denote the splitting field
+by \(L\). Choose places above the selected primes by conjugation to realize the required
+decomposition groups. In \(K_* = L^P\) their completions are the original rational local
+fields.
+
+At \emph{all other} places of \(K_*\) ramifying in \(L/K_*\), even those above the same
+rational primes, prescribe a single field containing the corresponding completion of \(L\), of
+common degree \(b\) divisible by all their local degrees, extending further unramified as
+necessary. Prescribe complete splitting of degree \(b\) at the selected places and over
+\(p,\infty\). At a fresh unramified place prescribe total ramification by an Eisenstein
+polynomial. Approximate again over \(K_*\). The resulting totally real \(K_0/K_*\) of degree
+\(b\) is disjoint from \(L\) since every nontrivial subextension ramifies at the fresh place.
+
+Thus \(M_0=L K_0\) has group \(P\) over \(K_0\), and only the prescribed relative ramification
+remains, up to conjugacy in \(P\). All \(p\)-adic completions of \(K_0\) are \(\mathbb Q_p\)
+and \(M_0\) splits there. Total cyclotomic ramification gives the required disjointness.
+Varying the selected primes or the fresh prime with \(b>1\) gives infinitely many examples.
+
+\subsection{A cubic extension split at 13}
+
+For the last prescription take a new rational prime \(\ell\) splitting completely in the
+normal closure of \(K_0\) and in \(\mathbb Q(\mu_{p^m},13^{1/p^m})\), avoiding all
+ramification of \(M_0/\mathbb Q\) and \(p,13\). There are infinitely many by Chebotarev. The
+degree-\(p^m\) subfield of \(\mathbb Q(\mu_\ell)\) is totally real and 13 splits there since
+it is a \(p^m\)-th power modulo \(\ell\). Take its compositum \(K\) with \(K_0\). Total
+ramification at \(\ell\) gives disjointness from \(M_0(K_0)_\infty\). With \(p=3,m=1\) the
+decomposition at the chosen places over 13 is unchanged, but \secno{sec:norm} proves
+\eqref{eq:eimc}, hence \eqref{eq:digit} for every characteristic preimage. In particular both
+moments in \eqref{eq:pair} vanish for these base-changed fields. The cubic extension supplies
+additional global information, even though the local group at \(13\) has been preserved.
+
+\clearpage
+\section{Finite verification}\label{sec:checks}
+
+The accompanying \texttt{verify.py} uses integer arithmetic and finite rings.
+The computations test identities used in the proofs, including cases where
+weakening a divisor changes the answer. They do not evaluate global Artin
+\(L\)-values, construct characteristic elements or decide the open
+full-decomposition case.
+
+\subsection{Central quotients and restriction determinants}
+At \(p=3\) the commutator computation takes place over
+\((\Z/3^9)[T]/(T^2)\) with the entire central digit retained. In each
+central fibre, subtracting the average and taking partial sums implements
+division by \(\pi=\zeta_3-1\) in the cyclotomic component. Each division
+is checked in the original coordinates with one digit of \(3\)-adic
+precision allowed for the division. The program solves the first
+coefficient, updates a fixed finite list of inner units at depths two
+through five and recomputes the product modulo \(\pi^6\). It independently
+evaluates primitive determinants by exterior multiplication.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & \(|\bar P|\) & Split classes & Constant rank & Rank modulo \(T^2\)\\
+\midrule
+\(H_2,\ t=2\) & 9 & 1 & 8 & 16\\
+\(H_3,\ t=3\) & 81 & 1 & 80 & 160\\
+\(H_3,\ t=2\) & 27 & 3 & 24 & 48\\
+Extraspecial, \(d=1\), both exponents & 9 & 1 & 8 & 16\\
+Extraspecial, \(d=2\), both exponents & 81 & 1 & 80 & 160\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(p=5,7\) the program tests primitive orbit sums, sparse determinants,
+the commutator columns and sample inverses. For \(p=3,5,7\) and \(r=2,3\)
+it enumerates all subgroups of \(H_r\), computes the ranks on the slices
+of \eqref{eq:slices} and tests the rational index witnesses. At \(r=3\)
+the \(36,76,132\) subgroups respectively give just one integral partner
+of abelianization. For the action criterion it compares the span of
+differences of pure tensors with the full kernel in dimensions two and
+three over \(\F_3\). On \(\F_5[x,y]/(x,y)^3\) with actions \(1+x,1+y\),
+all \(3{,}125\) compatible pairs of local characters are restrictions of
+characters on the sum of the two difference images.
+
+\subsection{Trace and moment calculations}
+For the product \(H_2\times H_2\) at \(p=3\), the program checks
+\(1{,}782\) label transfers and \(72\) determinants, retaining the signs
+in the permutation expansion. Omitting the top transfer causes \(12\)
+coefficient failures. Projection to the extraspecial quotient increases
+the stabilizer in \(144\) of \(324\) tests. The full divisibility holds
+in each case. In the regular \(\F_3[C_3^2]\) model, \(5{,}832\) elements
+lie above new fixed points with only free lifts. Among \(59{,}049\)
+mixed arrays over \(\Z/9\), the two partial sums are nonzero and cancel
+in \(13{,}122\) cases. Higher ranks are tested by counting elementary
+subgroups through rank seven.
+
+The checks at \(13\) compute Frobenius and norm in \(\F_{13^3}\), compare
+the primitive congruence with coefficient divisibility before and after
+clearing denominators, and recover all \(729\) moment pairs in the model
+with three cyclotomic labels. The mixed term in the variation law is nonzero
+in \(648\) of the test distributions. Fixed-label reduction is also tested
+for convolution and projection from \(C_9\) to \(C_3\). Separate determinant
+norms check the gain in precision under cyclic base change.
+
+\clearpage
+\section*{AI Disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{NSW}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\small\raggedright
+\bibitem[Bro]{Brown}
+K.~S. Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics
+\textbf{87}, Springer, New York, 1982.
+
+\bibitem[JN]{JN}
+H.~Johnston and A.~Nickel, An unconditional proof of the abelian
+equivariant Iwasawa main conjecture and applications,
+\emph{Amer. J. Math.} \textbf{148} (2026), 389--442.
+\href{https://doi.org/10.1353/ajm.2026.a986596}{doi:10.1353/ajm.2026.a986596}.
+
+\bibitem[Kak]{Kakde}
+M.~Kakde, The main conjecture of Iwasawa theory for totally real fields,
+\emph{Invent. Math.} \textbf{193} (2013), 539--626.
+
+\bibitem[NSW]{NSW}
+J.~Neukirch, A.~Schmidt and K.~Wingberg, \emph{Cohomology of Number
+Fields}, 2nd ed., Grundlehren der mathematischen Wissenschaften
+\textbf{323}, Springer, Berlin, 2008.
+
+\bibitem[Oli]{Oliver}
+R.~Oliver, \(SK_1\) for finite group rings, II,
+\emph{Math. Scand.} \textbf{47} (1980), 195--231.
+\href{https://doi.org/10.7146/math.scand.a-11885}{doi:10.7146/math.scand.a-11885}.
+
+\bibitem[RW]{RW}
+J.~Ritter and A.~Weiss, On the \textquotedblleft main conjecture\textquotedblright{}
+of equivariant Iwasawa theory, \emph{J. Amer. Math. Soc.} \textbf{24} (2011), 1015--1050.
+
+\bibitem[Ser1]{Characters}
+J.-P. Serre, \emph{Linear Representations of Finite Groups}, Graduate
+Texts in Mathematics \textbf{42}, Springer, New York, 1977.
+
+\bibitem[Ser2]{Local}
+J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics
+\textbf{67}, Springer, New York, 1979.
+\end{thebibliography}
+\end{document}

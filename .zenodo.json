@@ -1,0 +1,29 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "The One-Dimensional Noncommutative Equivariant Iwasawa Main Conjecture – Sharp Determinant Tests and the Obstruction at Order 27",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For an odd prime \\(p\\), a finite \\(p\\)-group \\(P\\) and an independent cyclotomic factor \\(\\Gamma\\), we prove that the rational reduced norm for \\(P\\times\\Gamma\\) is an isomorphism. The integral \\(K_1\\) map is injective for abelian-by-cyclic groups, extraspecial groups and their direct products. For \\(P=A\\rtimes W\\) with \\(A\\) abelian, \\(W=(C_p)^r\\) and \\(I_W^{p-1}A=0\\), we characterize injectivity, prove it for \\(r\\le2\\) and exhibit a counterexample at rank three. For the metacyclic groups \\(H_r\\) the sharp numbers of subgroup determinants are \\(r\\) rationally and \\(\\lceil\\log_2(r+1)\\rceil\\) integrally with normal subgroups. We prove the equivariant Iwasawa main conjecture without assuming \\(\\mu=0\\) under explicit local hypotheses, including split actions of arbitrary rank. Independent cyclic base change of sufficiently large degree removes the local restrictions. For cyclic \\(F/K\\) of degree \\(p\\), an intrinsic unit \\(D_{F/K}\\in\\mathbb{F}_p[[Y_K]]^\\times\\) detects existence for towers with an abelian subgroup of index \\(p\\) fixing \\(F\\). For \\(C_9\\rtimes_4 C_3\\) its linear and quadratic moments determine the answer for all central lifts of the same abelian data. The self-contained Python script verifies finite determinant, transfer, trace and moment calculations.",
+  "keywords": [
+    "Iwasawa theory",
+    "equivariant Iwasawa main conjecture",
+    "algebraic K-theory",
+    "reduced norms",
+    "finite p-groups",
+    "transfer congruences"
+  ],
+  "language": "eng"
+}
